@@ -1,0 +1,307 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import {
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  CheckCircle2,
+  Copy,
+  Mail,
+  MessageSquare,
+  Send,
+  Terminal,
+} from 'lucide-react'
+import { CONTACT_PROFILE } from '../data/profile'
+import type { SocialIconName } from '../types/portfolio'
+import { EyebrowChip } from '../components/ui/EyebrowChip'
+import { SectionWrapper } from '../components/ui/SectionWrapper'
+
+type FormStatus = 'idle' | 'error' | 'sent'
+
+function renderChannelIcon(icon: SocialIconName) {
+  switch (icon) {
+    case 'github':
+      return <Terminal className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+    case 'linkedin':
+      return <Briefcase className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+    case 'message':
+      return <MessageSquare className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+    case 'send':
+      return <Send className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+    default:
+      return <Mail className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+  }
+}
+
+export function ContactSection() {
+  const [isFormOpen, setIsFormOpen] = useState(false)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+  const [formStatus, setFormStatus] = useState<FormStatus>('idle')
+  const [errorText, setErrorText] = useState('')
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_PROFILE.email)
+      setCopiedEmail(true)
+      window.setTimeout(() => setCopiedEmail(false), 2500)
+    } catch {
+      window.location.href = `mailto:${CONTACT_PROFILE.email}`
+    }
+  }
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+
+    if (!name.trim() || !email.includes('@') || message.trim().length < 10) {
+      setFormStatus('error')
+      setErrorText('Preencha nome, um e-mail válido e uma mensagem com pelo menos 10 caracteres.')
+      return
+    }
+
+    const subject = encodeURIComponent(`[DEV // STUDIO] Novo contato de ${name.trim()}`)
+    const body = encodeURIComponent(
+      `Nome: ${name.trim()}\nE-mail: ${email.trim()}\n\nMensagem:\n${message.trim()}`,
+    )
+
+    setFormStatus('sent')
+    setErrorText('')
+    window.location.href = `mailto:${CONTACT_PROFILE.email}?subject=${subject}&body=${body}`
+  }
+
+  return (
+    <SectionWrapper
+      id="contact"
+      withBottomBorder={false}
+      className="py-section md:py-section-lg overflow-hidden"
+      decorativeContent={
+        <div aria-hidden="true" className="hidden 2xl:block pointer-events-none select-none">
+          <img
+            src="/images/decor/push-to-prod.png"
+            alt=""
+            className="w-24 h-auto absolute left-6 top-12 -rotate-12 opacity-90"
+          />
+          <img
+            src="/images/decor/skull-flame.png"
+            alt=""
+            className="w-20 h-auto absolute right-8 top-14 rotate-12 opacity-90"
+          />
+        </div>
+      }
+    >
+      <div className="flex flex-col items-start gap-gutter-md mb-gutter-xl">
+        <EyebrowChip label={CONTACT_PROFILE.eyebrow} />
+
+        <h2 className="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">
+          {CONTACT_PROFILE.headline}
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        {/* Coluna Esquerda — Arte Cyborg Dev or Die */}
+        <div className="lg:col-span-5 flex justify-center relative">
+          <div
+            aria-hidden="true"
+            className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-primary/6 blur-3xl pointer-events-none"
+          />
+          <img
+            src={CONTACT_PROFILE.artworkSrc}
+            alt={CONTACT_PROFILE.artworkAlt}
+            loading="lazy"
+            className="relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md h-auto object-contain drop-shadow-[0_16px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-card-lift hover:scale-[1.02]"
+          />
+        </div>
+
+        {/* Coluna Direita — Card Elevado de Contato */}
+        <div className="lg:col-span-7">
+          <article className="rounded-lg bg-surface-container border border-outline p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <header className="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 className="font-headline text-title-md sm:text-headline-md uppercase text-on-surface">
+                {CONTACT_PROFILE.cardTitle}
+              </h3>
+
+              <span className="inline-flex items-center gap-1.5 font-label text-label-sm sm:text-label-md uppercase text-success">
+                <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-success" />
+                </span>
+                <span>{CONTACT_PROFILE.statusLabel}</span>
+              </span>
+            </header>
+
+            <p className="font-body text-body-md text-on-surface-variant max-w-prose leading-relaxed">
+              {CONTACT_PROFILE.description}
+            </p>
+
+            {/* Botões Principais e Redes Profissionais */}
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <button
+                type="button"
+                aria-expanded={isFormOpen}
+                onClick={() => {
+                  setIsFormOpen((prev) => !prev)
+                  setFormStatus('idle')
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider transition-opacity duration-120 ease-state-change hover:opacity-90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span>{isFormOpen ? 'FECHAR FORMULÁRIO' : 'ENVIAR MENSAGEM'}</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              {CONTACT_PROFILE.socialActions.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-primary hover:text-primary transition-colors duration-120 ease-state-change"
+                >
+                  {renderChannelIcon(social.icon)}
+                  <span>{social.label}</span>
+                </a>
+              ))}
+            </div>
+
+            {/* Formulário Controlado Expansível */}
+            {isFormOpen && (
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="rounded-md bg-surface-container-low border border-outline p-gutter-md flex flex-col gap-gutter-md"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="font-label text-label-sm uppercase text-on-surface-variant"
+                    >
+                      SEU NOME *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                      placeholder="Ex.: Ada Lovelace"
+                      className="rounded bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="contact-email"
+                      className="font-label text-label-sm uppercase text-on-surface-variant"
+                    >
+                      SEU E-MAIL *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="voce@empresa.com"
+                      className="rounded bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="font-label text-label-sm uppercase text-on-surface-variant"
+                  >
+                    BRIEFING / MENSAGEM *
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={3}
+                    required
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    placeholder="Conte sobre o projeto, stack ou oportunidade..."
+                    className="rounded bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary resize-y"
+                  />
+                </div>
+
+                {formStatus === 'error' && (
+                  <p role="alert" className="font-label text-label-sm text-error">
+                    {errorText}
+                  </p>
+                )}
+
+                {formStatus === 'sent' && (
+                  <p role="status" className="font-label text-label-sm text-success">
+                    Rascunho preparado no seu cliente de e-mail! Se preferir, copie o endereço abaixo.
+                  </p>
+                )}
+
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <span>DISPARAR E-MAIL</span>
+                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Chips de Canais Diretos + Copiar E-mail */}
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className={`inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border font-label text-label-sm sm:text-label-md transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  copiedEmail
+                    ? 'border-success text-success'
+                    : 'border-outline text-on-surface hover:border-primary hover:text-primary'
+                }`}
+              >
+                {copiedEmail ? (
+                  <Check className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+                ) : (
+                  <Mail className="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true" />
+                )}
+                <span>
+                  {copiedEmail ? 'E-MAIL COPIADO!' : `E-MAIL: ${CONTACT_PROFILE.email}`}
+                </span>
+                {!copiedEmail && (
+                  <Copy className="w-3.5 h-3.5 text-on-surface-variant ml-0.5" aria-hidden="true" />
+                )}
+              </button>
+
+              {CONTACT_PROFILE.directChannels.map((channel) => (
+                <a
+                  key={channel.id}
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-sm sm:text-label-md uppercase hover:border-primary hover:text-primary transition-colors duration-120 ease-state-change"
+                >
+                  {renderChannelIcon(channel.icon)}
+                  <span>{channel.label}</span>
+                </a>
+              ))}
+            </div>
+
+            {/* Rodapé de Disponibilidade */}
+            <footer className="pt-gutter-md border-t border-outline flex items-center gap-gutter-sm">
+              <CheckCircle2
+                className="w-4 h-4 text-success shrink-0"
+                aria-hidden="true"
+              />
+              <span className="font-label text-label-sm sm:text-label-md uppercase text-on-surface">
+                {CONTACT_PROFILE.availabilityNotice}
+              </span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}

@@ -1,9 +1,154 @@
 @import "tailwindcss";
 
+@theme {
+  /* Paleta Dev Studio — High-Contrast Technical Brutalism */
+  --color-primary: #D4FF1E;
+  --color-on-primary: #121316;
+  --color-secondary: #C8A96A;
+  --color-on-secondary: #121316;
+  --color-tertiary: #4A436E;
+  --color-on-tertiary: #F2F0F4;
+  --color-copper: #B86B43;
+  --color-on-copper: #121316;
+
+  --color-surface: #0E0F12;
+  --color-surface-container-low: #14161A;
+  --color-surface-container: #1A1C21;
+  --color-surface-container-high: #23262D;
+  --color-on-surface: #F2F0F4;
+  --color-on-surface-variant: #A0A4AD;
+  --color-outline: #32363E;
+  --color-outline-variant: #22252A;
+  --color-success: #A3E635;
+  --color-error: #C74239;
+
+  /* Tríade Tipográfica */
+  --font-display: "Oswald", sans-serif;
+  --font-headline: "Oswald", sans-serif;
+  --font-title: "Oswald", sans-serif;
+  --font-body: "PT Sans", sans-serif;
+  --font-label: "Spline Sans Mono", monospace;
+
+  /* Escala Tipográfica acoplada (size + line-height + letter-spacing + weight) */
+  --text-display-xl: 5rem;
+  --text-display-xl--line-height: 5rem;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 2.25rem;
+  --text-display-xl-mobile--line-height: 2.5rem;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 3.75rem;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 1.875rem;
+  --text-display-lg-mobile--line-height: 2.125rem;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-md: 1.25rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0.25px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6875rem;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.375rem;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.1875rem;
+
+  --text-label-lg: 0.8125rem;
+  --text-label-lg--line-height: 1rem;
+  --text-label-lg--letter-spacing: 0.5px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.6875rem;
+  --text-label-md--line-height: 0.875rem;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 0.625rem;
+  --text-label-sm--line-height: 0.75rem;
+  --text-label-sm--letter-spacing: 0.75px;
+  --text-label-sm--font-weight: 500;
+
+  /* Espaçamentos Semânticos do Design System */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 32px;
+
+  /* Raios de borda */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Curvas de Transição */
+  --ease-state-change: ease-out;
+  --ease-card-lift: cubic-bezier(0.2, 0, 0, 1);
+}
+
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
   }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(10, 11, 14, 0.82);
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Fundo de malha técnica (64px no mobile, 96px no desktop) */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--color-outline-variant) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-outline-variant) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (min-width: 768px) {
+  .bg-tech-grid {
+    background-size: 96px 96px;
+  }
+}
+
+/* Texturas metálicas sutis para as molduras dos Trading Cards */
+.trading-card-gold {
+  background: linear-gradient(155deg, #272218 0%, #191713 48%, #231E15 100%);
+}
+
+.trading-card-indigo {
+  background: linear-gradient(155deg, #1F1D2E 0%, #15141E 48%, #1C1A29 100%);
+}
+
+.trading-card-copper {
+  background: linear-gradient(155deg, #2A1B14 0%, #191311 48%, #241712 100%);
 }
