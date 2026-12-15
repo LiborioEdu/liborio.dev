@@ -1,31 +1,52 @@
-import { ArrowDown, ArrowUpRight, Star } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDown, ArrowUpRight, Coffee, Sparkles, Star, Swords } from 'lucide-react'
 import { HERO_PROFILE } from '../data/profile'
+import type { ThemeMode } from '../types/portfolio'
 import { EyebrowChip } from '../components/ui/EyebrowChip'
 import { SectionWrapper } from '../components/ui/SectionWrapper'
 
-export function HeroSection() {
+type DarkHeroClass = 'mage' | 'warrior'
+
+interface HeroSectionProps {
+  readonly theme: ThemeMode
+}
+
+export function HeroSection({ theme }: HeroSectionProps) {
+  const [darkClass, setDarkClass] = useState<DarkHeroClass>('mage')
+  const [morphCount, setMorphCount] = useState(0)
+
+  const isLight = theme === 'light'
+  const isWarrior = !isLight && darkClass === 'warrior'
+  const isMage = !isLight && darkClass === 'mage'
+
+  const handleHeroArtworkClick = () => {
+    if (!isLight) {
+      setDarkClass((prev) => (prev === 'mage' ? 'warrior' : 'mage'))
+    }
+    setMorphCount((prev) => prev + 1)
+  }
+
   return (
     <SectionWrapper
       id="hero"
-      className="pt-gutter-xl md:pt-section pb-section md:pb-section-lg overflow-hidden"
       decorativeContent={
         <div aria-hidden="true" className="hidden 2xl:block pointer-events-none select-none">
           <img
             src="/images/decor/floppy-skull.png"
             alt=""
-            className="w-24 h-auto absolute left-6 top-10 -rotate-12 opacity-90"
+            className="w-24 h-auto absolute left-6 top-20 -rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
           />
           <img
             src="/images/decor/coffee-monster.png"
             alt=""
-            className="w-24 h-auto absolute right-6 top-12 rotate-6 opacity-90"
+            className="w-24 h-auto absolute right-16 top-20 rotate-6 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
           />
         </div>
       }
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
         {/* Coluna Esquerda — Manifesto & CTAs */}
-        <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+        <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg relative z-20">
           <EyebrowChip label={HERO_PROFILE.eyebrow} />
 
           <h1 className="font-display text-display-xl-mobile sm:text-display-lg md:text-display-xl uppercase text-on-surface text-balance">
@@ -39,7 +60,7 @@ export function HeroSection() {
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary border border-on-surface dark:border-transparent font-label text-label-lg uppercase tracking-wider transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
             >
               <span>{HERO_PROFILE.primaryCtaLabel}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -49,7 +70,7 @@ export function HeroSection() {
               href={HERO_PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container text-on-surface border border-outline font-label text-label-lg uppercase tracking-wider transition-colors duration-120 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-low dark:bg-surface-container text-on-surface border border-outline font-label text-label-lg uppercase tracking-wider transition-colors duration-120 ease-state-change hover:border-accent-ink hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
             >
               <span>{HERO_PROFILE.secondaryCtaLabel}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -61,12 +82,17 @@ export function HeroSection() {
             {HERO_PROFILE.skillTags.map((tag) => (
               <span
                 key={tag.label}
-                className={`inline-flex items-center gap-1.5 px-3 sm:px-gutter-md py-1 rounded-full bg-surface-container border border-outline font-label text-label-sm sm:text-label-md uppercase ${
-                  tag.featured ? 'text-on-surface' : 'text-on-surface-variant'
+                className={`inline-flex items-center gap-1.5 px-3 sm:px-gutter-md py-1 rounded-full border font-label text-label-sm sm:text-label-md uppercase ${
+                  tag.featured
+                    ? 'bg-primary border-on-surface text-on-primary dark:bg-surface-container dark:border-outline dark:text-on-surface'
+                    : 'bg-surface-container-low dark:bg-surface-container border-outline text-on-surface-variant'
                 }`}
               >
                 {tag.featured && (
-                  <Star className="w-3 h-3 text-primary fill-primary shrink-0" aria-hidden="true" />
+                  <Star
+                    className="w-3 h-3 text-on-primary fill-on-primary dark:text-primary dark:fill-primary shrink-0"
+                    aria-hidden="true"
+                  />
                 )}
                 <span>{tag.label}</span>
               </span>
@@ -74,30 +100,121 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Coluna Direita — Arte Die-Cut Principal */}
-        <div className="lg:col-span-6 flex items-center justify-center relative">
+        {/* Coluna Direita — Arte Die-Cut (Light: normal_dev_hero | Dark: Mage <-> Warrior) */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
+          {/* Aura Ambiente Dinâmica */}
           <div
             aria-hidden="true"
-            className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-primary/8 blur-3xl pointer-events-none"
+            className={`absolute w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+              isLight
+                ? 'bg-primary/25'
+                : isWarrior
+                  ? 'bg-copper/20'
+                  : 'bg-primary/12'
+            }`}
           />
-          <img
-            src={HERO_PROFILE.artworkSrc}
-            alt={HERO_PROFILE.artworkAlt}
-            fetchPriority="high"
-            className="relative z-10 w-full max-w-sm sm:max-w-md lg:max-w-lg h-auto object-contain drop-shadow-[0_18px_38px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-card-lift hover:scale-[1.02]"
-          />
+
+          {/* Onda de Choque ao alternar */}
+          {morphCount > 0 && (
+            <div
+              key={`shockwave-${morphCount}-${theme}`}
+              aria-hidden="true"
+              className={`absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 pointer-events-none animate-hero-shockwave ${
+                isLight
+                  ? 'border-on-surface/50 shadow-[0_0_25px_rgba(212,255,30,0.6)]'
+                  : isWarrior
+                    ? 'border-copper shadow-[0_0_35px_#B86B43]'
+                    : 'border-primary shadow-[0_0_35px_#D4FF1E]'
+              }`}
+            />
+          )}
+
+          <button
+            type="button"
+            onClick={handleHeroArtworkClick}
+            aria-label={
+              isLight
+                ? 'Arte modo claro: Nerd Mode Developer'
+                : isWarrior
+                  ? 'Arte atual: Code Warrior. Clique para alternar para Code Magician'
+                  : 'Arte atual: Code Magician. Clique para alternar para Code Warrior'
+            }
+            className="group relative z-10 w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[38rem] xl:max-w-[42rem] lg:-my-4 xl:-mr-6 grid place-items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink rounded-2xl select-none"
+          >
+            {/* 1. Arte Modo Claro: normal_dev_hero.png */}
+            <img
+              src={HERO_PROFILE.lightArtworkSrc}
+              alt={HERO_PROFILE.lightArtworkAlt}
+              className={`[grid-area:1/1] w-auto max-w-full max-h-[40vh] sm:max-h-[48vh] lg:max-h-[60vh] object-contain scale-[1.06] sm:scale-[1.1] transition-all duration-300 ease-card-lift group-hover:scale-[1.13] drop-shadow-[0_4px_10px_rgba(18,19,22,0.16)] drop-shadow-[0_18px_32px_rgba(18,19,22,0.16)] ${
+                isLight
+                  ? 'animate-hero-morph z-10'
+                  : 'opacity-0 scale-95 pointer-events-none z-0'
+              }`}
+            />
+
+            {/* 2. Arte Modo Escuro Padrão: skull_mage_hero.png */}
+            <img
+              src={HERO_PROFILE.artworkSrc}
+              alt={HERO_PROFILE.artworkAlt}
+              fetchPriority="high"
+              className={`[grid-area:1/1] w-auto max-w-full max-h-[40vh] sm:max-h-[48vh] lg:max-h-[60vh] object-contain scale-[1.06] sm:scale-[1.1] transition-all duration-300 ease-card-lift group-hover:scale-[1.13] drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] ${
+                isMage
+                  ? morphCount > 0
+                    ? 'animate-hero-morph z-10'
+                    : 'opacity-100 z-10'
+                  : 'opacity-0 scale-95 pointer-events-none z-0'
+              }`}
+            />
+
+            {/* 3. Arte Modo Escuro Alternativa: skull_warrior_hero.png */}
+            <img
+              src={HERO_PROFILE.alternateArtworkSrc}
+              alt={HERO_PROFILE.alternateArtworkAlt}
+              className={`[grid-area:1/1] w-auto max-w-full max-h-[40vh] sm:max-h-[48vh] lg:max-h-[60vh] object-contain scale-[1.06] sm:scale-[1.1] transition-all duration-300 ease-card-lift group-hover:scale-[1.13] drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] ${
+                isWarrior
+                  ? 'animate-hero-morph z-10'
+                  : 'opacity-0 scale-95 pointer-events-none z-0'
+              }`}
+            />
+
+            {/* Badge HUD de Classe / Modo */}
+            <span
+              className={`mt-1 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-surface-container-low/95 dark:bg-surface-container/95 backdrop-blur-sm border font-label text-label-sm uppercase tracking-wider transition-colors duration-200 shadow-sm ${
+                isLight
+                  ? 'border-outline text-on-surface-variant group-hover:border-on-surface group-hover:text-on-surface'
+                  : isWarrior
+                    ? 'border-copper text-copper group-hover:border-primary group-hover:text-primary'
+                    : 'border-outline text-on-surface-variant group-hover:border-primary group-hover:text-primary'
+              }`}
+            >
+              {isLight ? (
+                <Coffee className="w-3.5 h-3.5 text-on-surface" aria-hidden="true" />
+              ) : isWarrior ? (
+                <Swords className="w-3.5 h-3.5 text-copper group-hover:text-primary" aria-hidden="true" />
+              ) : (
+                <Sparkles className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+              )}
+              <span>
+                {isLight
+                  ? 'MODE: DAYLIGHT NERD // CLEAN CODE'
+                  : isWarrior
+                    ? 'CLASS: CODE WARRIOR // CLICK TO MORPH'
+                    : 'CLASS: CODE MAGICIAN // CLICK TO MORPH'}
+              </span>
+            </span>
+          </button>
         </div>
       </div>
 
       {/* Indicador Scroll to Explore */}
-      <div className="mt-12 md:mt-section flex justify-center">
+      <div className="mt-6 lg:mt-8 flex justify-center">
         <a
           href="#stack"
-          className="inline-flex flex-col items-center gap-1 px-gutter-lg py-gutter-sm rounded-lg bg-surface-container-low border border-outline hover:border-primary transition-colors duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex flex-col items-center gap-1 px-gutter-lg py-gutter-sm rounded-lg bg-surface-container-low border border-outline hover:border-accent-ink transition-colors duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
         >
           <span className="font-label text-label-md uppercase text-on-surface flex items-center gap-1.5">
             <span>SCROLL TO EXPLORE</span>
-            <ArrowDown className="w-3.5 h-3.5 text-primary animate-bounce" aria-hidden="true" />
+            <ArrowDown className="w-3.5 h-3.5 text-accent-ink animate-bounce" aria-hidden="true" />
           </span>
           <span className="font-label text-label-sm uppercase text-on-surface-variant tracking-widest">
             GH / LI / TW / BE

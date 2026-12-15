@@ -4,6 +4,8 @@
  */
 export type SectionId = 'hero' | 'stack' | 'projects' | 'contact'
 
+export type ThemeMode = 'dark' | 'light'
+
 export interface NavItem {
   readonly id: SectionId
   readonly label: string

@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Code2, Menu, Sparkles, X } from 'lucide-react'
+import { Code2, Menu, Moon, Sparkles, Sun, X } from 'lucide-react'
 import { NAV_ITEMS } from '../../data/navigation'
-import type { SectionId } from '../../types/portfolio'
+import { HERO_PROFILE } from '../../data/profile'
+import type { SectionId, ThemeMode } from '../../types/portfolio'
 
 interface HeaderProps {
   readonly activeSection: SectionId
+  readonly theme: ThemeMode
+  readonly onToggleTheme: () => void
 }
 
-export function Header({ activeSection }: HeaderProps) {
+export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const isDark = theme === 'dark'
 
   useEffect(() => {
     if (!isMobileMenuOpen) return
@@ -24,7 +28,7 @@ export function Header({ activeSection }: HeaderProps) {
   }, [isMobileMenuOpen])
 
   return (
-    <header className="sticky top-0 z-50 bg-surface/92 backdrop-blur-md border-b border-outline-variant">
+    <header className="fixed top-0 inset-x-0 z-50 bg-surface/94 backdrop-blur-md border-b border-outline-variant transition-colors duration-200">
       {/* Skip Link de Acessibilidade para navegação por teclado */}
       <a
         href="#hero"
@@ -34,15 +38,21 @@ export function Header({ activeSection }: HeaderProps) {
       </a>
 
       <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
-        {/* Marca DEV // STUDIO */}
+        {/* Marca Liborio//Dev (com badge quadrado Acid-Lime no modo claro conforme Stitch) */}
         <a
           href="#hero"
           onClick={() => setIsMobileMenuOpen(false)}
-          className="inline-flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded"
+          className="inline-flex items-center gap-gutter-sm text-on-surface hover:opacity-85 dark:hover:text-primary transition-all duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink rounded"
         >
-          <Code2 className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-          <span className="font-headline text-title-md sm:text-headline-md uppercase tracking-wide">
-            DEV // STUDIO
+          {isDark ? (
+            <Code2 className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+          ) : (
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-on-primary border border-on-surface/20 shrink-0">
+              <Code2 className="w-4 h-4" aria-hidden="true" />
+            </span>
+          )}
+          <span className="font-headline text-title-md sm:text-headline-md tracking-wide">
+            {HERO_PROFILE.brandName}
           </span>
           <Sparkles className="w-4 h-4 text-on-surface hidden sm:inline-block" aria-hidden="true" />
         </a>
@@ -56,10 +66,10 @@ export function Header({ activeSection }: HeaderProps) {
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1 font-label text-label-md uppercase tracking-wider transition-colors duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded ${
+                className={`relative py-1 font-label text-label-md uppercase tracking-wider transition-colors duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink rounded ${
                   isActive
-                    ? 'text-primary after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-0.5 after:bg-primary after:rounded-full'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'text-accent-ink font-semibold after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-0.5 after:bg-on-surface dark:after:bg-primary after:rounded-full'
+                    : 'text-on-surface-variant hover:text-accent-ink'
                 }`}
               >
                 {item.label}
@@ -68,12 +78,33 @@ export function Header({ activeSection }: HeaderProps) {
           })}
         </nav>
 
-        {/* Ação Direita + Botão Mobile */}
-        <div className="flex items-center gap-gutter-sm sm:gap-gutter-md">
+        {/* Botão de Alternar Modo Claro/Escuro + CTA + Menu Mobile */}
+        <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            aria-pressed={!isDark}
+            title={isDark ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
+            className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-auto px-2.5 sm:px-3.5 sm:py-gutter-sm rounded-full bg-surface-container-low dark:bg-surface-container text-on-surface border border-outline hover:border-accent-ink hover:text-accent-ink font-label text-label-sm sm:text-label-md uppercase tracking-wider transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+          >
+            {isDark ? (
+              <>
+                <Sun className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <span className="hidden lg:inline">LIGHT</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-4 h-4 text-on-surface shrink-0" aria-hidden="true" />
+                <span className="hidden lg:inline">DARK</span>
+              </>
+            )}
+          </button>
+
           <a
             href="#contact"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="inline-flex items-center justify-center px-gutter-md py-1.5 sm:py-gutter-sm rounded-full bg-surface-container text-on-surface border border-primary font-label text-label-sm sm:text-label-md uppercase tracking-wider transition-colors duration-120 ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center justify-center px-gutter-md py-1.5 sm:py-gutter-sm rounded-full bg-primary text-on-primary border border-on-surface dark:bg-surface-container dark:text-on-surface dark:border-primary font-label text-label-sm sm:text-label-md uppercase tracking-wider transition-all duration-120 ease-state-change hover:opacity-90 dark:hover:bg-primary dark:hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
           >
             GET IN TOUCH
           </a>
@@ -84,7 +115,7 @@ export function Header({ activeSection }: HeaderProps) {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline transition-colors duration-120 ease-state-change hover:border-primary hover:text-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-low dark:bg-surface-container text-on-surface border border-outline transition-colors duration-120 ease-state-change hover:border-accent-ink hover:text-accent-ink cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
           >
             {isMobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -100,7 +131,7 @@ export function Header({ activeSection }: HeaderProps) {
         <nav
           id="mobile-nav"
           aria-label="Navegação mobile"
-          className="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-xs"
+          className="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-xs shadow-lg"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
@@ -112,8 +143,8 @@ export function Header({ activeSection }: HeaderProps) {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`px-gutter-md py-gutter-sm rounded-md font-label text-label-md uppercase tracking-wider transition-colors ${
                   isActive
-                    ? 'bg-surface-container-high text-primary border border-primary/40'
-                    : 'text-on-surface-variant hover:text-primary hover:bg-surface-container'
+                    ? 'bg-primary text-on-primary border border-on-surface dark:bg-surface-container-high dark:text-primary dark:border-primary/40'
+                    : 'text-on-surface-variant hover:text-accent-ink hover:bg-surface-container'
                 }`}
               >
                 {item.mobileLabel}

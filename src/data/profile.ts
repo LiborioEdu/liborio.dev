@@ -1,16 +1,22 @@
 import type { HeroSkillTag, SocialLink } from '../types/portfolio'
 
 export const HERO_PROFILE = {
-  brandName: 'DEV // STUDIO',
+  brandName: 'Liborio//Dev',
   eyebrow: 'FULL-STACK SOFTWARE DEVELOPER // PORTFOLIO',
   headline: 'I BUILD RAW DIGITAL PRODUCTS.',
   bio: 'Full-stack software engineer crafting high-performance web applications, interactive interfaces, and robust systems. Writing clean, untamed code with a rebel edge.',
   primaryCtaLabel: 'EXPLORE PROJECTS',
   secondaryCtaLabel: 'VIEW GITHUB',
   githubUrl: 'https://github.com',
-  artworkSrc: '/images/hero-artwork.png',
+  artworkSrc: '/images/skull_mage_hero.png',
   artworkAlt:
-    'Ilustração estilo sticker die-cut de um desenvolvedor caveira programando entre monitores retrô com as frases Code or Die, Git Push e Terminal Chaos',
+    'Ilustração estilo sticker die-cut de um mago caveira programando entre monitores retrô com as frases Code Magician, Git Push e Terminal Chaos',
+  alternateArtworkSrc: '/images/skull_warrior_hero.png',
+  alternateArtworkAlt:
+    'Ilustração estilo sticker die-cut de um guerreiro caveira de armadura programando entre monitores retrô com as frases Code Warrior, Git Push e Terminal Chaos',
+  lightArtworkSrc: '/images/normal_dev_hero.png',
+  lightArtworkAlt:
+    'Ilustração estilo sticker die-cut de um desenvolvedor sorridente de óculos, barba e gravata programando entre livros de JavaScript, Python e Algorithms com as frases Nerd Mode e Git Commit Push',
   skillTags: [
     { label: 'FULL-STACK', featured: true },
     { label: 'REACT / NEXT.JS' },

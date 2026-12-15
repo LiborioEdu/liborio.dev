@@ -12,14 +12,18 @@ export function FilterChip({ label, isActive, onClick }: FilterChipProps) {
       type="button"
       aria-pressed={isActive}
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full border font-label text-label-sm sm:text-label-md uppercase tracking-wide transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+      className={`inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full border font-label text-label-sm sm:text-label-md uppercase tracking-wide transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink ${
         isActive
-          ? 'bg-surface-container-high border-primary text-on-surface'
-          : 'bg-surface-container border-outline text-on-surface-variant hover:border-on-surface-variant hover:text-on-surface'
+          ? 'bg-primary border-on-surface text-on-primary dark:bg-surface-container-high dark:border-primary dark:text-on-surface'
+          : 'bg-surface-container-low dark:bg-surface-container border-outline text-on-surface-variant hover:border-on-surface dark:hover:border-on-surface-variant hover:text-on-surface'
       }`}
     >
       <Zap
-        className={`w-3.5 h-3.5 text-primary shrink-0 ${isActive ? 'fill-primary' : ''}`}
+        className={`w-3.5 h-3.5 shrink-0 ${
+          isActive
+            ? 'text-on-primary fill-on-primary dark:text-primary dark:fill-primary'
+            : 'text-on-surface dark:text-primary'
+        }`}
         aria-hidden="true"
       />
       <span>{label}</span>

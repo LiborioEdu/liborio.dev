@@ -11,8 +11,9 @@ import {
   Send,
   Terminal,
 } from 'lucide-react'
-import { CONTACT_PROFILE } from '../data/profile'
+import { CONTACT_PROFILE, HERO_PROFILE } from '../data/profile'
 import type { SocialIconName } from '../types/portfolio'
+import { Footer } from '../components/layout/Footer'
 import { EyebrowChip } from '../components/ui/EyebrowChip'
 import { SectionWrapper } from '../components/ui/SectionWrapper'
 
@@ -61,7 +62,7 @@ export function ContactSection() {
       return
     }
 
-    const subject = encodeURIComponent(`[DEV // STUDIO] Novo contato de ${name.trim()}`)
+    const subject = encodeURIComponent(`[${HERO_PROFILE.brandName}] Novo contato de ${name.trim()}`)
     const body = encodeURIComponent(
       `Nome: ${name.trim()}\nE-mail: ${email.trim()}\n\nMensagem:\n${message.trim()}`,
     )
@@ -75,23 +76,23 @@ export function ContactSection() {
     <SectionWrapper
       id="contact"
       withBottomBorder={false}
-      className="py-section md:py-section-lg overflow-hidden"
+      footerSlot={<Footer />}
       decorativeContent={
         <div aria-hidden="true" className="hidden 2xl:block pointer-events-none select-none">
           <img
             src="/images/decor/push-to-prod.png"
             alt=""
-            className="w-24 h-auto absolute left-6 top-12 -rotate-12 opacity-90"
+            className="w-24 h-auto absolute left-6 top-20 -rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
           />
           <img
             src="/images/decor/skull-flame.png"
             alt=""
-            className="w-20 h-auto absolute right-8 top-14 rotate-12 opacity-90"
+            className="w-20 h-auto absolute right-16 top-20 rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
           />
         </div>
       }
     >
-      <div className="flex flex-col items-start gap-gutter-md mb-gutter-xl">
+      <div className="flex flex-col items-start gap-gutter-sm mb-gutter-lg">
         <EyebrowChip label={CONTACT_PROFILE.eyebrow} />
 
         <h2 className="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">
@@ -104,25 +105,25 @@ export function ContactSection() {
         <div className="lg:col-span-5 flex justify-center relative">
           <div
             aria-hidden="true"
-            className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-primary/6 blur-3xl pointer-events-none"
+            className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-primary/20 dark:bg-primary/6 blur-3xl pointer-events-none"
           />
           <img
             src={CONTACT_PROFILE.artworkSrc}
             alt={CONTACT_PROFILE.artworkAlt}
             loading="lazy"
-            className="relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md h-auto object-contain drop-shadow-[0_16px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-card-lift hover:scale-[1.02]"
+            className="relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md h-auto object-contain drop-shadow-[0_4px_10px_rgba(18,19,22,0.16)] drop-shadow-[0_16px_30px_rgba(18,19,22,0.18)] dark:drop-shadow-[0_16px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-card-lift hover:scale-[1.02]"
           />
         </div>
 
-        {/* Coluna Direita — Card Elevado de Contato */}
+        {/* Coluna Direita — Card Elevado de Contato (Branco puro no Light Mode conforme Stitch) */}
         <div className="lg:col-span-7">
-          <article className="rounded-lg bg-surface-container border border-outline p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <article className="rounded-lg bg-surface-container-low dark:bg-surface-container border border-outline p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg shadow-xs dark:shadow-none">
             <header className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <h3 className="font-headline text-title-md sm:text-headline-md uppercase text-on-surface">
                 {CONTACT_PROFILE.cardTitle}
               </h3>
 
-              <span className="inline-flex items-center gap-1.5 font-label text-label-sm sm:text-label-md uppercase text-success">
+              <span className="inline-flex items-center gap-1.5 font-label text-label-sm sm:text-label-md uppercase text-success font-semibold">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-success" />
@@ -144,7 +145,7 @@ export function ContactSection() {
                   setIsFormOpen((prev) => !prev)
                   setFormStatus('idle')
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider transition-opacity duration-120 ease-state-change hover:opacity-90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary border border-on-surface dark:border-transparent font-label text-label-lg uppercase tracking-wider transition-opacity duration-120 ease-state-change hover:opacity-90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
               >
                 <span>{isFormOpen ? 'FECHAR FORMULÁRIO' : 'ENVIAR MENSAGEM'}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -156,7 +157,7 @@ export function ContactSection() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-primary hover:text-primary transition-colors duration-120 ease-state-change"
+                  className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container dark:bg-surface-container-high border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-accent-ink hover:text-accent-ink transition-colors duration-120 ease-state-change"
                 >
                   {renderChannelIcon(social.icon)}
                   <span>{social.label}</span>
@@ -169,7 +170,7 @@ export function ContactSection() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="rounded-md bg-surface-container-low border border-outline p-gutter-md flex flex-col gap-gutter-md"
+                className="rounded-md bg-surface dark:bg-surface-container-low border border-outline p-gutter-md flex flex-col gap-gutter-md"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                   <div className="flex flex-col gap-1.5">
@@ -186,7 +187,7 @@ export function ContactSection() {
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       placeholder="Ex.: Ada Lovelace"
-                      className="rounded bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary"
+                      className="rounded bg-surface-container-low dark:bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-accent-ink"
                     />
                   </div>
 
@@ -204,7 +205,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="voce@empresa.com"
-                      className="rounded bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary"
+                      className="rounded bg-surface-container-low dark:bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-accent-ink"
                     />
                   </div>
                 </div>
@@ -223,7 +224,7 @@ export function ContactSection() {
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
                     placeholder="Conte sobre o projeto, stack ou oportunidade..."
-                    className="rounded bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary resize-y"
+                    className="rounded bg-surface-container-low dark:bg-surface-container border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-accent-ink resize-y"
                   />
                 </div>
 
@@ -242,7 +243,7 @@ export function ContactSection() {
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary border border-on-surface dark:border-transparent font-label text-label-md uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
                   >
                     <span>DISPARAR E-MAIL</span>
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
@@ -256,10 +257,10 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className={`inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border font-label text-label-sm sm:text-label-md transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container dark:bg-surface-container-high border font-label text-label-sm sm:text-label-md transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink ${
                   copiedEmail
-                    ? 'border-success text-success'
-                    : 'border-outline text-on-surface hover:border-primary hover:text-primary'
+                    ? 'border-success text-success font-semibold'
+                    : 'border-outline text-on-surface hover:border-accent-ink hover:text-accent-ink'
                 }`}
               >
                 {copiedEmail ? (
@@ -281,7 +282,7 @@ export function ContactSection() {
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-sm sm:text-label-md uppercase hover:border-primary hover:text-primary transition-colors duration-120 ease-state-change"
+                  className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container dark:bg-surface-container-high border border-outline text-on-surface font-label text-label-sm sm:text-label-md uppercase hover:border-accent-ink hover:text-accent-ink transition-colors duration-120 ease-state-change"
                 >
                   {renderChannelIcon(channel.icon)}
                   <span>{channel.label}</span>
@@ -290,7 +291,7 @@ export function ContactSection() {
             </div>
 
             {/* Rodapé de Disponibilidade */}
-            <footer className="pt-gutter-md border-t border-outline flex items-center gap-gutter-sm">
+            <footer className="pt-gutter-md border-t border-outline-variant dark:border-outline flex items-center gap-gutter-sm">
               <CheckCircle2
                 className="w-4 h-4 text-success shrink-0"
                 aria-hidden="true"

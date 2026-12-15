@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /* Paleta Dev Studio — High-Contrast Technical Brutalism */
+  /* Paleta Dev Studio — Dark Mode (Padrão) */
   --color-primary: #D4FF1E;
   --color-on-primary: #121316;
+  --color-accent-ink: #D4FF1E;
   --color-secondary: #C8A96A;
   --color-on-secondary: #121316;
   --color-tertiary: #4A436E;
@@ -109,6 +112,30 @@
   --ease-card-lift: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Tokens Oficiais do Modo Claro extraídos do Stitch (Dev Studio — Portfolio Light) */
+html:not(.dark) {
+  --color-primary: #D4FF1E;
+  --color-on-primary: #121316;
+  --color-accent-ink: #121316;
+  --color-secondary: #A6823E;
+  --color-on-secondary: #212121;
+  --color-tertiary: #4A436E;
+  --color-on-tertiary: #FFFFFF;
+  --color-copper: #9C512B;
+  --color-on-copper: #FFFFFF;
+
+  --color-surface: #F4F5F7;
+  --color-surface-container-low: #FFFFFF;
+  --color-surface-container: #EAECEF;
+  --color-surface-container-high: #DFE2E8;
+  --color-on-surface: #121316;
+  --color-on-surface-variant: #4B505A;
+  --color-outline: #767B86;
+  --color-outline-variant: #E2E5EC;
+  --color-success: #166534;
+  --color-error: #B91C1C;
+}
+
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -116,12 +143,32 @@
     }
   }
 
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
   body {
-    @apply bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden;
+    @apply bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary transition-colors duration-200;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-outline) transparent;
   }
 
   dialog::backdrop {
-    background-color: rgba(10, 11, 14, 0.82);
+    background-color: rgba(10, 11, 14, 0.72);
     backdrop-filter: blur(6px);
   }
 }
@@ -140,7 +187,7 @@
   }
 }
 
-/* Texturas metálicas sutis para as molduras dos Trading Cards */
+/* Texturas metálicas das molduras dos Trading Cards (Dark e Light) */
 .trading-card-gold {
   background: linear-gradient(155deg, #272218 0%, #191713 48%, #231E15 100%);
 }
@@ -151,4 +198,56 @@
 
 .trading-card-copper {
   background: linear-gradient(155deg, #2A1B14 0%, #191311 48%, #241712 100%);
+}
+
+html:not(.dark) .trading-card-gold {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FAF5E8 52%, #F4EBD6 100%);
+}
+
+html:not(.dark) .trading-card-indigo {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F4F2FA 52%, #EAE6F5 100%);
+}
+
+html:not(.dark) .trading-card-copper {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FCF3EE 52%, #F6E6DC 100%);
+}
+
+/* Efeitos de transformação ao alternar a arte do Hero */
+@keyframes hero-morph-pop {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.9) rotate(-3deg);
+    filter: brightness(1.6) contrast(1.15) saturate(1.25);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.05) rotate(1.5deg);
+    filter: brightness(1.12) contrast(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) contrast(1);
+  }
+}
+
+@keyframes hero-shockwave-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-morph {
+    animation: hero-morph-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-hero-shockwave {
+    animation: hero-shockwave-ring 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 }
