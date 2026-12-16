@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { PROJECTS, PROJECT_FILTERS } from '../data/projects'
-import type { Project, ProjectCategory } from '../types/portfolio'
+import type { Project, ProjectCategory, ThemeMode } from '../types/portfolio'
 import { EyebrowChip } from '../components/ui/EyebrowChip'
 import { FilterChip } from '../components/ui/FilterChip'
 import { ProjectModal } from '../components/ui/ProjectModal'
 import { ProjectTradingCard } from '../components/ui/ProjectTradingCard'
 import { SectionWrapper } from '../components/ui/SectionWrapper'
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  readonly theme: ThemeMode
+}
+
+export function ProjectsSection({ theme }: ProjectsSectionProps) {
   const [selectedFilter, setSelectedFilter] = useState<ProjectCategory>('all')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
@@ -22,23 +26,7 @@ export function ProjectsSection() {
   }
 
   return (
-    <SectionWrapper
-      id="projects"
-      decorativeContent={
-        <div aria-hidden="true" className="hidden 2xl:block pointer-events-none select-none">
-          <img
-            src="/images/decor/millennium-dev.png"
-            alt=""
-            className="w-24 h-auto absolute left-6 top-20 -rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
-          />
-          <img
-            src="/images/decor/time-to-code.png"
-            alt=""
-            className="w-28 h-auto absolute right-16 bottom-12 -rotate-6 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
-          />
-        </div>
-      }
-    >
+    <SectionWrapper id="projects">
       <div className="flex flex-col items-start gap-gutter-sm mb-gutter-lg">
         <EyebrowChip label="PORTFÓLIO // MEU ARSENAL" />
 
@@ -76,13 +64,18 @@ export function ProjectsSection() {
           <ProjectTradingCard
             key={project.id}
             project={project}
+            theme={theme}
             onSelect={(picked) => setSelectedProject(picked)}
           />
         ))}
       </div>
 
       {/* Modal de Detalhes do Projeto */}
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        theme={theme}
+        onClose={() => setSelectedProject(null)}
+      />
     </SectionWrapper>
   )
 }

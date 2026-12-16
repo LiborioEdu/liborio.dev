@@ -36,9 +36,12 @@ export const CONTACT_PROFILE = {
     'Tem um projeto desafiador ou quer acelerar seu time de engenharia? Estou disponível para projetos freelance, consultoria técnica e oportunidades full-time. Vamos tirar sua ideia do papel.',
   email: 'hello@devstudio.com',
   availabilityNotice: 'DISPONÍVEL PARA NOVOS PROJETOS // AVAILABLE FOR WORK',
-  artworkSrc: '/images/contact-artwork.png',
+  artworkSrc: '/images/contact-dark.png',
   artworkAlt:
-    'Ilustração estilo sticker die-cut de um desenvolvedor cyborg digitando em múltiplos terminais com os dizeres Dev or Die e Code Rebel',
+    'Ilustração estilo sticker die-cut de uma mesa de desenvolvedor caótica com computador CRT soltando fumaça, pizza, energéticos e o letreiro Dev Overload',
+  lightArtworkSrc: '/images/contact-light.png',
+  lightArtworkAlt:
+    'Ilustração estilo sticker die-cut de uma mesa de desenvolvedor organizada com monitor CRT exibindo Hello World, xícara de café, fatia de pizza no prato e os selos Clean Code e Setup',
   socialActions: [
     {
       id: 'github',

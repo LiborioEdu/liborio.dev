@@ -42,9 +42,9 @@ export function App() {
         className="h-dvh w-full overflow-y-auto snap-y snap-mandatory no-scrollbar"
       >
         <HeroSection theme={theme} />
-        <StacksSection />
-        <ProjectsSection />
-        <ContactSection />
+        <StacksSection theme={theme} />
+        <ProjectsSection theme={theme} />
+        <ContactSection theme={theme} />
       </main>
     </div>
   )

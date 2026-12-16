@@ -15,6 +15,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 01',
     category: 'frontend',
     image: '/images/stickers/react.png',
+    lightImage: '/images/stickers-light/react.png',
     tagline: 'Arquitetura de interfaces reativas, hooks customizados e SPAs performáticas',
   },
   {
@@ -23,6 +24,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 02',
     category: 'backend',
     image: '/images/stickers/python.png',
+    lightImage: '/images/stickers-light/python.png',
     tagline: 'Automação, pipelines de dados, APIs assíncronas e integrações de IA',
   },
   {
@@ -31,6 +33,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 03',
     category: 'backend',
     image: '/images/stickers/java.png',
+    lightImage: '/images/stickers-light/java.png',
     tagline: 'Sistemas corporativos resilientes, concorrência e microsserviços escaláveis',
   },
   {
@@ -39,6 +42,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 04',
     category: 'frontend',
     image: '/images/stickers/javascript.png',
+    lightImage: '/images/stickers-light/javascript.png',
     tagline: 'Domínio profundo de ESNext, Web APIs, event loop e runtime moderno',
   },
   {
@@ -47,6 +51,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 05',
     category: 'devops',
     image: '/images/stickers/docker.png',
+    lightImage: '/images/stickers-light/docker.png',
     tagline: 'Containerização reprodutível, builds multi-stage enxutos e ambientes isolados',
   },
   {
@@ -55,6 +60,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 06',
     category: 'devops',
     image: '/images/stickers/linux.png',
+    lightImage: '/images/stickers-light/linux.png',
     tagline: 'Administração de servidores, shell scripting, rede e performance em produção',
   },
   {
@@ -63,6 +69,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 07',
     category: 'devops',
     image: '/images/stickers/github-git.png',
+    lightImage: '/images/stickers-light/github-git.png',
     tagline: 'Fluxos Git limpos, revisão de código rigorosa e pipelines de CI/CD com Actions',
   },
   {
@@ -71,6 +78,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 08',
     category: 'backend',
     image: '/images/stickers/nodejs.png',
+    lightImage: '/images/stickers-light/nodejs.png',
     tagline: 'APIs REST/WebSockets de baixa latência, streams e serviços orientados a eventos',
   },
   {
@@ -79,6 +87,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 09',
     category: 'frontend',
     image: '/images/stickers/typescript.png',
+    lightImage: '/images/stickers-light/typescript.png',
     tagline: 'Modelagem estrita de domínio, generics e segurança de tipos ponta a ponta',
   },
   {
@@ -87,6 +96,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 10',
     category: 'data',
     image: '/images/stickers/postgresql.png',
+    lightImage: '/images/stickers-light/postgresql.png',
     tagline: 'Modelagem relacional sólida, indexação avançada e queries otimizadas',
   },
   {
@@ -95,6 +105,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 11',
     category: 'backend',
     image: '/images/stickers/rust.png',
+    lightImage: '/images/stickers-light/rust.png',
     tagline: 'Segurança de memória sem GC, ferramentas CLI ultrarrápidas e motores críticos',
   },
   {
@@ -103,6 +114,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 12',
     category: 'backend',
     image: '/images/stickers/golang.png',
+    lightImage: '/images/stickers-light/golang.png',
     tagline: 'Concorrência leve com goroutines, gateways de rede e microsserviços enxutos',
   },
   {
@@ -111,6 +123,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 13',
     category: 'frontend',
     image: '/images/stickers/html-css.png',
+    lightImage: '/images/stickers-light/html-css.png',
     tagline: 'Semântica acessível, Tailwind CSS v4, layouts responsivos e animações fluidas',
   },
   {
@@ -119,6 +132,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 14',
     category: 'devops',
     image: '/images/stickers/kubernetes.png',
+    lightImage: '/images/stickers-light/kubernetes.png',
     tagline: 'Orquestração de workloads distribuídos, auto-scaling e alta disponibilidade',
   },
   {
@@ -127,6 +141,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 15',
     category: 'data',
     image: '/images/stickers/redis.png',
+    lightImage: '/images/stickers-light/redis.png',
     tagline: 'Cache distribuído sub-milissegundo, rate limiting, filas e Pub/Sub em tempo real',
   },
   {
@@ -135,6 +150,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 16',
     category: 'data',
     image: '/images/stickers/mongodb.png',
+    lightImage: '/images/stickers-light/mongodb.png',
     tagline: 'Armazenamento orientado a documentos flexível e pipelines de agregação',
   },
   {
@@ -143,6 +159,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 17',
     category: 'devops',
     image: '/images/stickers/aws.png',
+    lightImage: '/images/stickers-light/aws.png',
     tagline: 'Arquitetura cloud escalável, computação serverless, storage e redes seguras',
   },
   {
@@ -151,6 +168,7 @@ export const TECH_STICKERS: readonly TechSticker[] = [
     code: 'STICKER 18',
     category: 'backend',
     image: '/images/stickers/cpp.png',
+    lightImage: '/images/stickers-light/cpp.png',
     tagline: 'Fundamentos de baixo nível, algoritmos de alta eficiência e controle de hardware',
   },
 ] as const

@@ -187,7 +187,7 @@ html:not(.dark) {
   }
 }
 
-/* Texturas metálicas das molduras dos Trading Cards (Dark e Light) */
+/* Texturas metálicas das molduras dos Trading Cards (Yu-Gi-Oh! no Dark Mode) */
 .trading-card-gold {
   background: linear-gradient(155deg, #272218 0%, #191713 48%, #231E15 100%);
 }
@@ -198,18 +198,6 @@ html:not(.dark) {
 
 .trading-card-copper {
   background: linear-gradient(155deg, #2A1B14 0%, #191311 48%, #241712 100%);
-}
-
-html:not(.dark) .trading-card-gold {
-  background: linear-gradient(155deg, #FFFFFF 0%, #FAF5E8 52%, #F4EBD6 100%);
-}
-
-html:not(.dark) .trading-card-indigo {
-  background: linear-gradient(155deg, #FFFFFF 0%, #F4F2FA 52%, #EAE6F5 100%);
-}
-
-html:not(.dark) .trading-card-copper {
-  background: linear-gradient(155deg, #FFFFFF 0%, #FCF3EE 52%, #F6E6DC 100%);
 }
 
 /* Efeitos de transformação ao alternar a arte do Hero */

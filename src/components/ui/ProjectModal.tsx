@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { ArrowUpRight, CheckCircle2, Code2, Star, X } from 'lucide-react'
-import type { Project } from '../../types/portfolio'
+import { PLAYING_CARD_SUITS } from '../../data/projects'
+import type { Project, ThemeMode } from '../../types/portfolio'
 
 interface ProjectModalProps {
   readonly project: Project | null
+  readonly theme: ThemeMode
   readonly onClose: () => void
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, theme, onClose }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -38,26 +40,43 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <header className="flex items-start justify-between gap-gutter-md border-b border-outline-variant dark:border-outline pb-gutter-md">
             <div className="flex flex-col gap-1.5">
               <span className="font-label text-label-sm uppercase text-accent-ink tracking-wider">
-                {project.typeLine}
+                {theme === 'light'
+                  ? project.typeLine.replace(/^\[|\]$/g, '')
+                  : project.typeLine}
               </span>
-              <h3
-                id="project-modal-title"
-                className="font-display text-headline-lg uppercase text-on-surface"
-              >
-                {project.title}
-              </h3>
-              <div className="flex items-center gap-1 pt-0.5">
-                {Array.from({ length: project.level }).map((_, idx) => (
-                  <Star
-                    key={idx}
-                    className="w-3.5 h-3.5 text-amber-600 fill-amber-500 dark:text-amber-400 dark:fill-amber-400"
+              <div className="flex items-center gap-2.5">
+                {theme === 'light' && (
+                  <span
                     aria-hidden="true"
-                  />
-                ))}
-                <span className="ml-2 font-label text-label-sm text-on-surface-variant uppercase">
-                  LVL {project.level}/10
-                </span>
+                    className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-white border border-neutral-300 font-display text-lg font-bold leading-none ${
+                      PLAYING_CARD_SUITS[project.cardSuit].inkClass
+                    }`}
+                  >
+                    {project.cardRank}
+                    {PLAYING_CARD_SUITS[project.cardSuit].symbol}
+                  </span>
+                )}
+                <h3
+                  id="project-modal-title"
+                  className="font-display text-headline-lg uppercase text-on-surface"
+                >
+                  {project.title}
+                </h3>
               </div>
+              {theme === 'dark' && (
+                <div className="flex items-center gap-1 pt-0.5">
+                  {Array.from({ length: project.level }).map((_, idx) => (
+                    <Star
+                      key={idx}
+                      className="w-3.5 h-3.5 text-amber-400 fill-amber-400"
+                      aria-hidden="true"
+                    />
+                  ))}
+                  <span className="ml-2 font-label text-label-sm text-on-surface-variant uppercase">
+                    LVL {project.level}/10
+                  </span>
+                </div>
+              )}
             </div>
 
             <button
@@ -73,10 +92,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
             <div className="sm:col-span-5 aspect-square rounded-md bg-surface-container dark:bg-surface-container-low border border-outline overflow-hidden flex items-center justify-center">
               <img
-                src={project.artwork}
+                src={
+                  theme === 'light' && project.lightArtwork ? project.lightArtwork : project.artwork
+                }
                 alt={`Ilustração de ${project.title}`}
                 className={`w-full h-full ${
-                  project.artwork.includes('/stickers/') ? 'object-contain p-6' : 'object-cover'
+                  project.artwork.includes('/stickers') ? 'object-contain p-6' : 'object-cover'
                 }`}
               />
             </div>

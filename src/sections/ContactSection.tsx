@@ -12,12 +12,16 @@ import {
   Terminal,
 } from 'lucide-react'
 import { CONTACT_PROFILE, HERO_PROFILE } from '../data/profile'
-import type { SocialIconName } from '../types/portfolio'
+import type { SocialIconName, ThemeMode } from '../types/portfolio'
 import { Footer } from '../components/layout/Footer'
 import { EyebrowChip } from '../components/ui/EyebrowChip'
 import { SectionWrapper } from '../components/ui/SectionWrapper'
 
 type FormStatus = 'idle' | 'error' | 'sent'
+
+interface ContactSectionProps {
+  readonly theme: ThemeMode
+}
 
 function renderChannelIcon(icon: SocialIconName) {
   switch (icon) {
@@ -34,8 +38,9 @@ function renderChannelIcon(icon: SocialIconName) {
   }
 }
 
-export function ContactSection() {
+export function ContactSection({ theme }: ContactSectionProps) {
   const [isFormOpen, setIsFormOpen] = useState(false)
+  const isLight = theme === 'light'
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -77,20 +82,6 @@ export function ContactSection() {
       id="contact"
       withBottomBorder={false}
       footerSlot={<Footer />}
-      decorativeContent={
-        <div aria-hidden="true" className="hidden 2xl:block pointer-events-none select-none">
-          <img
-            src="/images/decor/push-to-prod.png"
-            alt=""
-            className="w-24 h-auto absolute left-6 top-20 -rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
-          />
-          <img
-            src="/images/decor/skull-flame.png"
-            alt=""
-            className="w-20 h-auto absolute right-16 top-20 rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
-          />
-        </div>
-      }
     >
       <div className="flex flex-col items-start gap-gutter-sm mb-gutter-lg">
         <EyebrowChip label={CONTACT_PROFILE.eyebrow} />
@@ -101,17 +92,33 @@ export function ContactSection() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        {/* Coluna Esquerda — Arte Cyborg Dev or Die */}
-        <div className="lg:col-span-5 flex justify-center relative">
+        {/* Coluna Esquerda — Mesa Retro (Dark: Dev Overload | Light: Hello World Clean Setup) */}
+        <div className="lg:col-span-5 grid place-items-center relative">
           <div
             aria-hidden="true"
-            className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-primary/20 dark:bg-primary/6 blur-3xl pointer-events-none"
+            className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-primary/20 dark:bg-primary/8 blur-3xl pointer-events-none"
           />
+
           <img
             src={CONTACT_PROFILE.artworkSrc}
             alt={CONTACT_PROFILE.artworkAlt}
             loading="lazy"
-            className="relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md h-auto object-contain drop-shadow-[0_4px_10px_rgba(18,19,22,0.16)] drop-shadow-[0_16px_30px_rgba(18,19,22,0.18)] dark:drop-shadow-[0_16px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-card-lift hover:scale-[1.02]"
+            className={`[grid-area:1/1] relative z-10 w-full max-w-sm sm:max-w-md lg:max-w-lg h-auto object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.68)] transition-all duration-300 ease-card-lift hover:scale-[1.03] ${
+              !isLight
+                ? 'animate-hero-morph opacity-100'
+                : 'opacity-0 scale-95 pointer-events-none'
+            }`}
+          />
+
+          <img
+            src={CONTACT_PROFILE.lightArtworkSrc}
+            alt={CONTACT_PROFILE.lightArtworkAlt}
+            loading="lazy"
+            className={`[grid-area:1/1] relative z-10 w-full max-w-sm sm:max-w-md lg:max-w-lg h-auto object-contain drop-shadow-[0_4px_10px_rgba(18,19,22,0.16)] drop-shadow-[0_16px_30px_rgba(18,19,22,0.18)] transition-all duration-300 ease-card-lift hover:scale-[1.03] ${
+              isLight
+                ? 'animate-hero-morph opacity-100'
+                : 'opacity-0 scale-95 pointer-events-none'
+            }`}
           />
         </div>
 

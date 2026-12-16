@@ -6,7 +6,6 @@ interface SectionWrapperProps {
   readonly children: ReactNode
   readonly withBottomBorder?: boolean
   readonly className?: string
-  readonly decorativeContent?: ReactNode
   readonly footerSlot?: ReactNode
 }
 
@@ -21,7 +20,6 @@ export function SectionWrapper({
   children,
   withBottomBorder = true,
   className = '',
-  decorativeContent,
   footerSlot,
 }: SectionWrapperProps) {
   return (
@@ -31,7 +29,6 @@ export function SectionWrapper({
         withBottomBorder ? 'border-b border-outline-variant' : ''
       } ${className}`}
     >
-      {decorativeContent}
       <div className="max-w-7xl w-full mx-auto my-auto px-gutter-md sm:pl-gutter-lg sm:pr-14 md:pl-page-margin md:pr-16 py-4 sm:py-6 relative z-10">
         {children}
       </div>

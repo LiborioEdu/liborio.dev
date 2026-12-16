@@ -27,23 +27,7 @@ export function HeroSection({ theme }: HeroSectionProps) {
   }
 
   return (
-    <SectionWrapper
-      id="hero"
-      decorativeContent={
-        <div aria-hidden="true" className="hidden 2xl:block pointer-events-none select-none">
-          <img
-            src="/images/decor/floppy-skull.png"
-            alt=""
-            className="w-24 h-auto absolute left-6 top-20 -rotate-12 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
-          />
-          <img
-            src="/images/decor/coffee-monster.png"
-            alt=""
-            className="w-24 h-auto absolute right-16 top-20 rotate-6 opacity-90 drop-shadow-[0_4px_10px_rgba(18,19,22,0.18)] dark:drop-shadow-none"
-          />
-        </div>
-      }
-    >
+    <SectionWrapper id="hero">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
         {/* Coluna Esquerda — Manifesto & CTAs */}
         <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg relative z-20">

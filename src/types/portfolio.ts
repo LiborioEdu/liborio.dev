@@ -26,6 +26,7 @@ export interface TechSticker {
   readonly code: string
   readonly category: Exclude<StackCategory, 'all'>
   readonly image: string
+  readonly lightImage: string
   readonly tagline: string
 }
 
@@ -44,6 +45,10 @@ export interface ProjectFilterOption {
  */
 export type CardRarityAccent = 'secondary' | 'tertiary' | 'copper'
 
+export type PlayingCardSuit = 'spades' | 'diamonds' | 'clubs' | 'hearts'
+
+export type PlayingCardRank = 'A' | 'K' | 'Q' | 'J' | '10' | '9'
+
 export interface ProjectMetric {
   readonly label: string
   readonly value: string
@@ -56,6 +61,8 @@ export interface Project {
   readonly attributeKanji: string
   readonly level: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
   readonly accent: CardRarityAccent
+  readonly cardRank: PlayingCardRank
+  readonly cardSuit: PlayingCardSuit
   readonly typeLine: string
   readonly description: string
   readonly highlights: readonly string[]
@@ -63,6 +70,7 @@ export interface Project {
   readonly techStack: readonly string[]
   readonly metrics: readonly ProjectMetric[]
   readonly artwork: string
+  readonly lightArtwork?: string
   readonly liveUrl: string
   readonly repoUrl: string
 }

@@ -1,4 +1,38 @@
-import type { Project, ProjectFilterOption } from '../types/portfolio'
+import type {
+  PlayingCardSuit,
+  Project,
+  ProjectFilterOption,
+} from '../types/portfolio'
+
+export const PLAYING_CARD_SUITS: Record<
+  PlayingCardSuit,
+  {
+    readonly symbol: string
+    readonly inkClass: string
+    readonly subtleBorderClass: string
+  }
+> = {
+  spades: {
+    symbol: '♠',
+    inkClass: 'text-[#121316]',
+    subtleBorderClass: 'border-neutral-200',
+  },
+  clubs: {
+    symbol: '♣',
+    inkClass: 'text-[#121316]',
+    subtleBorderClass: 'border-neutral-200',
+  },
+  diamonds: {
+    symbol: '♦',
+    inkClass: 'text-[#C81E1E]',
+    subtleBorderClass: 'border-red-200/80',
+  },
+  hearts: {
+    symbol: '♥',
+    inkClass: 'text-[#C81E1E]',
+    subtleBorderClass: 'border-red-200/80',
+  },
+}
 
 export const PROJECT_FILTERS: readonly ProjectFilterOption[] = [
   { id: 'all', label: 'VER TODOS' },
@@ -16,6 +50,8 @@ export const PROJECTS: readonly Project[] = [
     attributeKanji: '光',
     level: 8,
     accent: 'secondary',
+    cardRank: 'A',
+    cardSuit: 'spades',
     typeLine: '[FULL-STACK // WEB APPLICATION]',
     description:
       'Uma plataforma de e-commerce ultra-rápida com visualização 3D de produtos, carrinho sincronizado em tempo real, painel administrativo e checkout integrado com Stripe.',
@@ -41,6 +77,8 @@ export const PROJECTS: readonly Project[] = [
     attributeKanji: '闇',
     level: 9,
     accent: 'tertiary',
+    cardRank: 'K',
+    cardSuit: 'diamonds',
     typeLine: '[BACKEND // DISTRIBUTED SYSTEM]',
     description:
       'Orquestrador de microsserviços e gateway de API de alta performance que processa mais de 50M de requisições diárias com rate limiting dinâmico e cache distribuído.',
@@ -66,6 +104,8 @@ export const PROJECTS: readonly Project[] = [
     attributeKanji: '風',
     level: 7,
     accent: 'copper',
+    cardRank: 'Q',
+    cardSuit: 'clubs',
     typeLine: '[MOBILE // CROSS-PLATFORM]',
     description:
       'Aplicativo mobile para desenvolvedores com console SSH criptografado integrado, monitoramento de servidores em tempo real e gerenciamento de repositórios Git em movimento.',
@@ -91,6 +131,8 @@ export const PROJECTS: readonly Project[] = [
     attributeKanji: '炎',
     level: 8,
     accent: 'copper',
+    cardRank: 'J',
+    cardSuit: 'hearts',
     typeLine: '[DEV OPS // OBSERVABILITY ENGINE]',
     description:
       'Plataforma de observabilidade e detecção proativa de anomalias em clusters multi-cloud, correlacionando logs, métricas e traces distribuídos em tempo real.',
@@ -106,6 +148,7 @@ export const PROJECTS: readonly Project[] = [
       { label: 'NODES', value: '240+' },
     ],
     artwork: '/images/stickers/kubernetes.png',
+    lightArtwork: '/images/stickers-light/kubernetes.png',
     liveUrl: 'https://github.com',
     repoUrl: 'https://github.com',
   },
@@ -116,6 +159,8 @@ export const PROJECTS: readonly Project[] = [
     attributeKanji: '地',
     level: 9,
     accent: 'tertiary',
+    cardRank: '10',
+    cardSuit: 'spades',
     typeLine: '[BACKEND // STORAGE & INDEXING]',
     description:
       'Motor híbrido de busca semântica e indexação transacional combinando PostgreSQL, cache preditivo em memória e workers concorrentes em Rust.',
@@ -131,6 +176,7 @@ export const PROJECTS: readonly Project[] = [
       { label: 'P99', value: '17ms' },
     ],
     artwork: '/images/stickers/rust.png',
+    lightArtwork: '/images/stickers-light/rust.png',
     liveUrl: 'https://github.com',
     repoUrl: 'https://github.com',
   },
@@ -141,6 +187,8 @@ export const PROJECTS: readonly Project[] = [
     attributeKanji: '光',
     level: 7,
     accent: 'secondary',
+    cardRank: '9',
+    cardSuit: 'diamonds',
     typeLine: '[FULL-STACK // DEVELOPER TOOLING]',
     description:
       'Gerador de design systems e biblioteca de componentes acessíveis para React e Tailwind CSS v4, sincronizando tokens de cor, tipografia e testes visuais.',
@@ -156,6 +204,7 @@ export const PROJECTS: readonly Project[] = [
       { label: 'A11Y', value: '100%' },
     ],
     artwork: '/images/stickers/react.png',
+    lightArtwork: '/images/stickers-light/react.png',
     liveUrl: 'https://github.com',
     repoUrl: 'https://github.com',
   },
