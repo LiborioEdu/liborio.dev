@@ -181,8 +181,18 @@ html:not(.dark) {
   background-size: 64px 64px;
 }
 
+/* Fundo de malha técnica sempre escuro para a tela inicial de Welcome */
+.bg-intro-grid {
+  background-color: #090A0D;
+  background-image:
+    linear-gradient(to right, #22252A 1px, transparent 1px),
+    linear-gradient(to bottom, #22252A 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 @media (min-width: 768px) {
-  .bg-tech-grid {
+  .bg-tech-grid,
+  .bg-intro-grid {
     background-size: 96px 96px;
   }
 }
@@ -237,5 +247,124 @@ html:not(.dark) {
 
   .animate-hero-shockwave {
     animation: hero-shockwave-ring 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-float-gentle {
+    animation: float-gentle 5.8s ease-in-out infinite;
+  }
+
+  .animate-cursor-blink {
+    animation: cursor-blink 1.05s steps(2, start) infinite;
+  }
+
+  .animate-card-deal {
+    animation: card-deal-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-header-enter {
+    animation: header-slide-down 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-intro-word {
+    animation: intro-word-rise 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-intro-progress {
+    animation: intro-progress-fill 2150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+/* Levitação contínua sutil para ilustrações principais */
+@keyframes float-gentle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+/* Cursor piscante estilo terminal */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Entrada de cartas distribuídas na mesa / grid */
+@keyframes card-deal-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.93);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes header-slide-down {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-word-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Efeito Shine Sweep diagonal em botões principais */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shine:hover::after {
+    transform: translateX(130%) skewX(-20deg);
   }
 }

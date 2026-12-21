@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { ArrowUpRight, Star } from 'lucide-react'
 import { PLAYING_CARD_SUITS } from '../../data/projects'
 import type {
@@ -51,9 +53,71 @@ const YUGIOH_ACCENT_STYLES: Record<
 
 export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingCardProps) {
   const isLight = theme === 'light'
+  const cardRef = useRef<HTMLElement | null>(null)
+  const glareRef = useRef<HTMLDivElement | null>(null)
+  const rafRef = useRef<number | null>(null)
+
   const resolvedArtwork =
     isLight && project.lightArtwork ? project.lightArtwork : project.artwork
   const isStickerArtwork = resolvedArtwork.includes('/stickers')
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current)
+      }
+    }
+  }, [])
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
+    if (
+      event.pointerType !== 'mouse' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
+
+    const card = cardRef.current
+    const glare = glareRef.current
+    if (!card || !glare) return
+
+    const rect = card.getBoundingClientRect()
+    const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
+    const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+    const rotateX = ((0.5 - py) * 13).toFixed(2)
+    const rotateY = ((px - 0.5) * 13).toFixed(2)
+
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current)
+    }
+
+    rafRef.current = window.requestAnimationFrame(() => {
+      card.style.transition = 'transform 85ms ease-out, border-color 200ms, box-shadow 200ms'
+      card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(0, -6px, 0) scale3d(1.015, 1.015, 1.015)`
+      glare.style.opacity = isLight ? '0.75' : '0.9'
+      glare.style.background = isLight
+        ? `radial-gradient(300px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.85), transparent 68%)`
+        : `radial-gradient(320px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.11), transparent 70%)`
+      rafRef.current = null
+    })
+  }
+
+  const handlePointerLeave = () => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+    const card = cardRef.current
+    const glare = glareRef.current
+    if (card) {
+      card.style.transition =
+        'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms, box-shadow 200ms'
+      card.style.transform = ''
+    }
+    if (glare) {
+      glare.style.opacity = '0'
+    }
+  }
 
   if (isLight) {
     const suit = PLAYING_CARD_SUITS[project.cardSuit]
@@ -62,6 +126,9 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
     return (
       <div className="flex flex-col items-center gap-gutter-md h-full">
         <article
+          ref={cardRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
           onClick={() => onSelect(project)}
           onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
@@ -72,10 +139,18 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
           tabIndex={0}
           role="button"
           aria-label={`Abrir detalhes do projeto ${project.title}`}
-          className="group w-full flex-1 rounded-2xl bg-white border border-neutral-300 hover:border-neutral-900 shadow-[0_6px_20px_rgba(18,19,22,0.07)] hover:shadow-[0_14px_28px_rgba(18,19,22,0.13)] p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-all duration-200 ease-card-lift hover:-translate-y-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
+          className="group relative overflow-hidden w-full flex-1 rounded-2xl bg-white border border-neutral-300 hover:border-neutral-900 shadow-[0_6px_20px_rgba(18,19,22,0.07)] hover:shadow-[0_18px_34px_rgba(18,19,22,0.15)] p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 will-change-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
         >
+          {/* Reflexo Especular Acetato / Papel de Baralho */}
+          <div
+            ref={glareRef}
+            aria-hidden="true"
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-300 mix-blend-soft-light"
+          />
+
           {/* Topo da Carta de Baralho: Índice Superior Esquerdo (Valor + Naipe) + Título */}
-          <header className="flex items-center justify-between gap-3 px-0.5">
+          <header className="relative z-10 flex items-center justify-between gap-3 px-0.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 aria-hidden="true"
@@ -101,10 +176,9 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
 
           {/* Moldura Interna Clássica de Carta de Baralho */}
           <div
-            className={`flex-1 rounded-xl border ${suit.subtleBorderClass} bg-neutral-50/60 p-3 flex flex-col justify-between gap-3`}
+            className={`relative z-10 flex-1 rounded-xl border ${suit.subtleBorderClass} bg-neutral-50/60 p-3 flex flex-col justify-between gap-3`}
           >
             <div className="h-44 xl:h-52 2xl:h-60 w-full rounded-lg bg-white border border-neutral-200/90 overflow-hidden relative flex items-center justify-center">
-              {/* Marca d'água sutil do naipe no fundo */}
               <span
                 aria-hidden="true"
                 className={`absolute right-2.5 top-2 text-2xl opacity-15 select-none pointer-events-none ${suit.inkClass}`}
@@ -141,7 +215,7 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
           </div>
 
           {/* Base da Carta de Baralho: Categoria discreta + Índice Inferior Direito Invertido 180° */}
-          <footer className="flex items-center justify-between gap-3 px-0.5">
+          <footer className="relative z-10 flex items-center justify-between gap-3 px-0.5">
             <span className="font-label text-[10px] uppercase tracking-wider text-neutral-400 truncate">
               {cleanCategory}
             </span>
@@ -161,21 +235,27 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
         <button
           type="button"
           onClick={() => onSelect(project)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-white border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink shadow-2xs"
+          className="group w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-white border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-on-surface hover:bg-primary hover:text-on-primary transition-all duration-150 ease-state-change hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink shadow-2xs"
         >
           <span>VER PROJETO</span>
-          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowUpRight
+            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </button>
       </div>
     )
   }
 
-  // Modo Escuro: Carta Colecionável estilo Yu-Gi-Oh!
+  // Modo Escuro: Carta Colecionável estilo Yu-Gi-Oh! com Tilt 3D + Brilho Holográfico Foil
   const style = YUGIOH_ACCENT_STYLES[project.accent]
 
   return (
     <div className="flex flex-col items-center gap-gutter-md h-full">
       <article
+        ref={cardRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         onClick={() => onSelect(project)}
         onKeyDown={(event) => {
           if (event.key === 'Enter' || event.key === ' ') {
@@ -186,11 +266,19 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
         tabIndex={0}
         role="button"
         aria-label={`Abrir detalhes do projeto ${project.title}`}
-        className={`group w-full flex-1 rounded-md ${style.cardSurface} border-2 ${style.outerBorder} ring-1 ring-inset ring-white/10 p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-200 ease-card-lift hover:-translate-y-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink`}
+        className={`group relative overflow-hidden w-full flex-1 rounded-md ${style.cardSurface} border-2 ${style.outerBorder} ring-1 ring-inset ring-white/10 p-gutter-md flex flex-col gap-gutter-sm will-change-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink`}
       >
+        {/* Camada Holográfica Foil seguindo o cursor */}
+        <div
+          ref={glareRef}
+          aria-hidden="true"
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 z-20 rounded-md transition-opacity duration-300"
+        />
+
         {/* Barra de Título da Carta + Atributo Kanji */}
         <header
-          className={`flex items-center justify-between gap-gutter-sm rounded-sm border ${style.headerBorder} px-3 py-1.5 shadow-inner`}
+          className={`relative z-10 flex items-center justify-between gap-gutter-sm rounded-sm border ${style.headerBorder} px-3 py-1.5 shadow-inner`}
         >
           <h3 className="font-headline text-title-md uppercase text-on-surface tracking-wide truncate">
             {project.title}
@@ -212,7 +300,7 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
 
         {/* Linha de Estrelas de Nível (Yu-Gi-Oh!) */}
         <div
-          className="flex items-center justify-end gap-1 px-1"
+          className="relative z-10 flex items-center justify-end gap-1 px-1"
           aria-label={`Nível de complexidade ${project.level} de 10`}
         >
           {Array.from({ length: project.level }).map((_, index) => (
@@ -228,7 +316,7 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
 
         {/* Moldura da Arte do Projeto */}
         <div
-          className={`h-44 xl:h-52 2xl:h-60 w-full rounded-sm bg-surface-container-low border-2 ${style.artworkBorder} overflow-hidden relative flex items-center justify-center`}
+          className={`relative z-10 h-44 xl:h-52 2xl:h-60 w-full rounded-sm bg-surface-container-low border-2 ${style.artworkBorder} overflow-hidden flex items-center justify-center`}
         >
           <img
             src={resolvedArtwork}
@@ -242,7 +330,7 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
 
         {/* Caixa de Lore / Especificações Técnicas */}
         <div
-          className={`flex-1 rounded-sm bg-surface-container-low/95 border ${style.loreBorder} p-3 flex flex-col justify-between gap-3`}
+          className={`relative z-10 flex-1 rounded-sm bg-surface-container-low/95 border ${style.loreBorder} p-3 flex flex-col justify-between gap-3`}
         >
           <div className="flex flex-col gap-1.5">
             <p className="font-label text-label-md text-on-surface uppercase tracking-wide">
@@ -268,10 +356,13 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
       <button
         type="button"
         onClick={() => onSelect(project)}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-accent-ink hover:text-accent-ink transition-colors duration-120 ease-state-change cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+        className="group w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-md uppercase tracking-wide hover:border-accent-ink hover:text-accent-ink transition-all duration-150 ease-state-change hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
       >
         <span>VER PROJETO</span>
-        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+        <ArrowUpRight
+          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
       </button>
     </div>
   )

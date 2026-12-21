@@ -3,15 +3,18 @@ import { ArrowDown, ArrowUpRight, Coffee, Sparkles, Star, Swords } from 'lucide-
 import { HERO_PROFILE } from '../data/profile'
 import type { ThemeMode } from '../types/portfolio'
 import { EyebrowChip } from '../components/ui/EyebrowChip'
+import { KineticHeadline } from '../components/ui/KineticHeadline'
+import { Reveal } from '../components/ui/Reveal'
 import { SectionWrapper } from '../components/ui/SectionWrapper'
 
 type DarkHeroClass = 'mage' | 'warrior'
 
 interface HeroSectionProps {
   readonly theme: ThemeMode
+  readonly introOffsetMs?: number
 }
 
-export function HeroSection({ theme }: HeroSectionProps) {
+export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
   const [darkClass, setDarkClass] = useState<DarkHeroClass>('mage')
   const [morphCount, setMorphCount] = useState(0)
 
@@ -29,63 +32,90 @@ export function HeroSection({ theme }: HeroSectionProps) {
   return (
     <SectionWrapper id="hero">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
-        {/* Coluna Esquerda — Manifesto & CTAs */}
+        {/* Coluna Esquerda — Manifesto & CTAs com entrada coreografada */}
         <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg relative z-20">
-          <EyebrowChip label={HERO_PROFILE.eyebrow} />
+          <Reveal variant="fade-down" delayMs={introOffsetMs + 40}>
+            <EyebrowChip label={HERO_PROFILE.eyebrow} />
+          </Reveal>
 
-          <h1 className="font-display text-display-xl-mobile sm:text-display-lg md:text-display-xl uppercase text-on-surface text-balance">
-            {HERO_PROFILE.headline}
-          </h1>
+          <KineticHeadline
+            as="h1"
+            text={HERO_PROFILE.headline}
+            baseDelayMs={introOffsetMs + 110}
+            staggerMs={70}
+            className="font-display text-display-xl-mobile sm:text-display-lg md:text-display-xl uppercase text-on-surface text-balance"
+          />
 
-          <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
-            {HERO_PROFILE.bio}
-          </p>
+          <Reveal variant="fade-up" delayMs={introOffsetMs + 280}>
+            <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              {HERO_PROFILE.bio}
+            </p>
+          </Reveal>
 
-          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary border border-on-surface dark:border-transparent font-label text-label-lg uppercase tracking-wider transition-opacity duration-120 ease-state-change hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-            >
-              <span>{HERO_PROFILE.primaryCtaLabel}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-
-            <a
-              href={HERO_PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-low dark:bg-surface-container text-on-surface border border-outline font-label text-label-lg uppercase tracking-wider transition-colors duration-120 ease-state-change hover:border-accent-ink hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-            >
-              <span>{HERO_PROFILE.secondaryCtaLabel}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          {/* Strip de Tags Técnicas */}
-          <div className="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm pt-gutter-xs">
-            {HERO_PROFILE.skillTags.map((tag) => (
-              <span
-                key={tag.label}
-                className={`inline-flex items-center gap-1.5 px-3 sm:px-gutter-md py-1 rounded-full border font-label text-label-sm sm:text-label-md uppercase ${
-                  tag.featured
-                    ? 'bg-primary border-on-surface text-on-primary dark:bg-surface-container dark:border-outline dark:text-on-surface'
-                    : 'bg-surface-container-low dark:bg-surface-container border-outline text-on-surface-variant'
-                }`}
+          <Reveal variant="fade-up" delayMs={introOffsetMs + 370} className="w-full sm:w-auto">
+            <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
+              <a
+                href="#projects"
+                className="group btn-shine inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary border border-on-surface dark:border-transparent font-label text-label-lg uppercase tracking-wider transition-all duration-150 ease-state-change hover:opacity-95 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
               >
-                {tag.featured && (
-                  <Star
-                    className="w-3 h-3 text-on-primary fill-on-primary dark:text-primary dark:fill-primary shrink-0"
-                    aria-hidden="true"
-                  />
-                )}
-                <span>{tag.label}</span>
-              </span>
+                <span>{HERO_PROFILE.primaryCtaLabel}</span>
+                <ArrowUpRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={HERO_PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-low dark:bg-surface-container text-on-surface border border-outline font-label text-label-lg uppercase tracking-wider transition-all duration-150 ease-state-change hover:border-accent-ink hover:text-accent-ink hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              >
+                <span>{HERO_PROFILE.secondaryCtaLabel}</span>
+                <ArrowUpRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </Reveal>
+
+          {/* Strip de Tags Técnicas com Stagger */}
+          <div className="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm pt-gutter-xs">
+            {HERO_PROFILE.skillTags.map((tag, idx) => (
+              <Reveal
+                key={tag.label}
+                variant="scale-pop"
+                delayMs={introOffsetMs + 440 + idx * 45}
+                durationMs={520}
+              >
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3 sm:px-gutter-md py-1 rounded-full border font-label text-label-sm sm:text-label-md uppercase transition-transform duration-150 hover:-translate-y-0.5 ${
+                    tag.featured
+                      ? 'bg-primary border-on-surface text-on-primary dark:bg-surface-container dark:border-outline dark:text-on-surface'
+                      : 'bg-surface-container-low dark:bg-surface-container border-outline text-on-surface-variant'
+                  }`}
+                >
+                  {tag.featured && (
+                    <Star
+                      className="w-3 h-3 text-on-primary fill-on-primary dark:text-primary dark:fill-primary shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{tag.label}</span>
+                </span>
+              </Reveal>
             ))}
           </div>
         </div>
 
-        {/* Coluna Direita — Arte Die-Cut (Light: normal_dev_hero | Dark: Mage <-> Warrior) */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
+        {/* Coluna Direita — Arte Die-Cut com Slide-In + Levitação Contínua */}
+        <Reveal
+          variant="slide-right"
+          delayMs={introOffsetMs + 180}
+          durationMs={820}
+          className="lg:col-span-6 flex flex-col items-center justify-center relative"
+        >
           {/* Aura Ambiente Dinâmica */}
           <div
             aria-hidden="true"
@@ -123,7 +153,7 @@ export function HeroSection({ theme }: HeroSectionProps) {
                   ? 'Arte atual: Code Warrior. Clique para alternar para Code Magician'
                   : 'Arte atual: Code Magician. Clique para alternar para Code Warrior'
             }
-            className="group relative z-10 w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[38rem] xl:max-w-[42rem] lg:-my-4 xl:-mr-6 grid place-items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink rounded-2xl select-none"
+            className="animate-float-gentle group relative z-10 w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[38rem] xl:max-w-[42rem] lg:-my-4 xl:-mr-6 grid place-items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink rounded-2xl select-none"
           >
             {/* 1. Arte Modo Claro: normal_dev_hero.png */}
             <img
@@ -187,14 +217,14 @@ export function HeroSection({ theme }: HeroSectionProps) {
               </span>
             </span>
           </button>
-        </div>
+        </Reveal>
       </div>
 
       {/* Indicador Scroll to Explore */}
-      <div className="mt-6 lg:mt-8 flex justify-center">
+      <Reveal variant="fade-up" delayMs={introOffsetMs + 560} className="mt-6 lg:mt-8 flex justify-center">
         <a
           href="#stack"
-          className="inline-flex flex-col items-center gap-1 px-gutter-lg py-gutter-sm rounded-lg bg-surface-container-low border border-outline hover:border-accent-ink transition-colors duration-120 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+          className="group inline-flex flex-col items-center gap-1 px-gutter-lg py-gutter-sm rounded-lg bg-surface-container-low border border-outline hover:border-accent-ink transition-all duration-150 ease-state-change hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
         >
           <span className="font-label text-label-md uppercase text-on-surface flex items-center gap-1.5">
             <span>SCROLL TO EXPLORE</span>
@@ -204,7 +234,7 @@ export function HeroSection({ theme }: HeroSectionProps) {
             GH / LI / TW / BE
           </span>
         </a>
-      </div>
+      </Reveal>
     </SectionWrapper>
   )
 }

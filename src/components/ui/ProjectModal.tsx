@@ -33,7 +33,7 @@ export function ProjectModal({ project, theme, onClose }: ProjectModalProps) {
         }
       }}
       aria-labelledby="project-modal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-lg bg-surface-container-low dark:bg-surface-container border border-outline text-on-surface p-0 shadow-2xl open:flex open:flex-col"
+      className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-lg bg-surface-container-low dark:bg-surface-container border border-outline text-on-surface p-0 shadow-2xl open:flex open:flex-col open:animate-card-deal"
     >
       {project && (
         <div className="p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
