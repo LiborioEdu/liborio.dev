@@ -35,7 +35,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Bem-vindo ao portfólio Liborio//Dev"
+      aria-label="Bem-vindo ao Liborio//Dev"
       onClick={() => {
         setIsExiting(true)
         window.setTimeout(onFinish, 350)
@@ -64,7 +64,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
             className="animate-intro-word inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#14161A] border border-[#32363E] font-label text-label-sm uppercase tracking-widest text-[#A0A4AD]"
           >
             <Sparkles className="w-3 h-3 text-[#D4FF1E]" aria-hidden="true" />
-            <span>SYSTEM READY // PORTFOLIO</span>
+            <span>SISTEMA PRONTO // INICIANDO</span>
           </span>
         </div>
 
@@ -74,7 +74,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
             style={{ animationDelay: '200ms' }}
             className="animate-intro-word font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#F2F0F4]"
           >
-            WELCOME TO{' '}
+            BEM-VINDO AO{' '}
             <span className="text-[#F2F0F4]">LIBORIO</span>
             <span className="text-[#D4FF1E]">//</span>
             <span className="text-[#F2F0F4]">DEV</span>
@@ -87,7 +87,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
             style={{ animationDelay: '340ms' }}
             className="animate-intro-word inline-block font-label text-label-sm sm:text-label-md uppercase tracking-widest text-[#A0A4AD]"
           >
-            CRAFTING RAW DIGITAL PRODUCTS
+            CONSTRUINDO PRODUTOS DIGITAIS DE VERDADE
             <span
               aria-hidden="true"
               className="inline-block w-1.5 h-3 bg-[#D4FF1E] ml-1.5 align-middle animate-cursor-blink"

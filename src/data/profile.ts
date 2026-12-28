@@ -2,11 +2,11 @@ import type { HeroSkillTag, SocialLink } from '../types/portfolio'
 
 export const HERO_PROFILE = {
   brandName: 'Liborio//Dev',
-  eyebrow: 'FULL-STACK SOFTWARE DEVELOPER // PORTFOLIO',
-  headline: 'I BUILD RAW DIGITAL PRODUCTS.',
-  bio: 'Full-stack software engineer crafting high-performance web applications, interactive interfaces, and robust systems. Writing clean, untamed code with a rebel edge.',
-  primaryCtaLabel: 'EXPLORE PROJECTS',
-  secondaryCtaLabel: 'VIEW GITHUB',
+  eyebrow: 'DESENVOLVEDOR FULL-STACK // ENGENHARIA',
+  headline: 'EU CONSTRUO PRODUTOS DIGITAIS.',
+  bio: 'Engenheiro de software full-stack criando aplicações web de alta performance, interfaces interativas e sistemas robustos. Código limpo, direto e com personalidade.',
+  primaryCtaLabel: 'EXPLORAR PROJETOS',
+  secondaryCtaLabel: 'VER GITHUB',
   githubUrl: 'https://github.com',
   artworkSrc: '/images/skull_mage_hero.png',
   artworkAlt:
@@ -14,6 +14,9 @@ export const HERO_PROFILE = {
   alternateArtworkSrc: '/images/skull_warrior_hero.png',
   alternateArtworkAlt:
     'Ilustração estilo sticker die-cut de um guerreiro caveira de armadura programando entre monitores retrô com as frases Code Warrior, Git Push e Terminal Chaos',
+  archerArtworkSrc: '/images/skull_archer_hero.png',
+  archerArtworkAlt:
+    'Ilustração estilo sticker die-cut de um arqueiro caveira encapuzado com arco e flechas programando entre monitores retrô',
   lightArtworkSrc: '/images/normal_dev_hero.png',
   lightArtworkAlt:
     'Ilustração estilo sticker die-cut de um desenvolvedor sorridente de óculos, barba e gravata programando entre livros de JavaScript, Python e Algorithms com as frases Nerd Mode e Git Commit Push',

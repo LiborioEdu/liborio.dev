@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUpRight, Coffee, Sparkles, Star, Swords } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Coffee, Crosshair, Sparkles, Star, Swords } from 'lucide-react'
 import { HERO_PROFILE } from '../data/profile'
 import type { ThemeMode } from '../types/portfolio'
 import { EyebrowChip } from '../components/ui/EyebrowChip'
@@ -7,7 +7,9 @@ import { KineticHeadline } from '../components/ui/KineticHeadline'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionWrapper } from '../components/ui/SectionWrapper'
 
-type DarkHeroClass = 'mage' | 'warrior'
+type DarkHeroClass = 'mage' | 'warrior' | 'archer'
+
+const DARK_CLASS_CYCLE: readonly DarkHeroClass[] = ['mage', 'warrior', 'archer']
 
 interface HeroSectionProps {
   readonly theme: ThemeMode
@@ -19,12 +21,16 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
   const [morphCount, setMorphCount] = useState(0)
 
   const isLight = theme === 'light'
-  const isWarrior = !isLight && darkClass === 'warrior'
   const isMage = !isLight && darkClass === 'mage'
+  const isWarrior = !isLight && darkClass === 'warrior'
+  const isArcher = !isLight && darkClass === 'archer'
 
   const handleHeroArtworkClick = () => {
     if (!isLight) {
-      setDarkClass((prev) => (prev === 'mage' ? 'warrior' : 'mage'))
+      setDarkClass((prev) => {
+        const nextIndex = (DARK_CLASS_CYCLE.indexOf(prev) + 1) % DARK_CLASS_CYCLE.length
+        return DARK_CLASS_CYCLE[nextIndex] ?? 'mage'
+      })
     }
     setMorphCount((prev) => prev + 1)
   }
@@ -109,7 +115,7 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Coluna Direita — Arte Die-Cut com Slide-In + Levitação Contínua */}
+        {/* Coluna Direita — Arte Die-Cut (Light: Human Dev | Dark: Mago -> Guerreiro -> Arqueiro) */}
         <Reveal
           variant="slide-right"
           delayMs={introOffsetMs + 180}
@@ -124,11 +130,13 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
                 ? 'bg-primary/25'
                 : isWarrior
                   ? 'bg-copper/20'
-                  : 'bg-primary/12'
+                  : isArcher
+                    ? 'bg-emerald-500/20'
+                    : 'bg-primary/12'
             }`}
           />
 
-          {/* Onda de Choque ao alternar */}
+          {/* Onda de Choque ao alternar classe */}
           {morphCount > 0 && (
             <div
               key={`shockwave-${morphCount}-${theme}`}
@@ -138,7 +146,9 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
                   ? 'border-on-surface/50 shadow-[0_0_25px_rgba(212,255,30,0.6)]'
                   : isWarrior
                     ? 'border-copper shadow-[0_0_35px_#B86B43]'
-                    : 'border-primary shadow-[0_0_35px_#D4FF1E]'
+                    : isArcher
+                      ? 'border-emerald-400 shadow-[0_0_35px_#34D399]'
+                      : 'border-primary shadow-[0_0_35px_#D4FF1E]'
               }`}
             />
           )}
@@ -148,10 +158,12 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
             onClick={handleHeroArtworkClick}
             aria-label={
               isLight
-                ? 'Arte modo claro: Nerd Mode Developer'
+                ? 'Arte modo claro: Desenvolvedor Modo Diurno'
                 : isWarrior
-                  ? 'Arte atual: Code Warrior. Clique para alternar para Code Magician'
-                  : 'Arte atual: Code Magician. Clique para alternar para Code Warrior'
+                  ? 'Classe atual: Guerreiro do Código. Clique para mudar para Arqueiro do Código'
+                  : isArcher
+                    ? 'Classe atual: Arqueiro do Código. Clique para mudar para Mago do Código'
+                    : 'Classe atual: Mago do Código. Clique para mudar para Guerreiro do Código'
             }
             className="animate-float-gentle group relative z-10 w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[38rem] xl:max-w-[42rem] lg:-my-4 xl:-mr-6 grid place-items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink rounded-2xl select-none"
           >
@@ -166,7 +178,7 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
               }`}
             />
 
-            {/* 2. Arte Modo Escuro Padrão: skull_mage_hero.png */}
+            {/* 2. Modo Escuro — Classe 1: Mago (skull_mage_hero.png) */}
             <img
               src={HERO_PROFILE.artworkSrc}
               alt={HERO_PROFILE.artworkAlt}
@@ -180,12 +192,23 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
               }`}
             />
 
-            {/* 3. Arte Modo Escuro Alternativa: skull_warrior_hero.png */}
+            {/* 3. Modo Escuro — Classe 2: Guerreiro (skull_warrior_hero.png) */}
             <img
               src={HERO_PROFILE.alternateArtworkSrc}
               alt={HERO_PROFILE.alternateArtworkAlt}
               className={`[grid-area:1/1] w-auto max-w-full max-h-[40vh] sm:max-h-[48vh] lg:max-h-[60vh] object-contain scale-[1.06] sm:scale-[1.1] transition-all duration-300 ease-card-lift group-hover:scale-[1.13] drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] ${
                 isWarrior
+                  ? 'animate-hero-morph z-10'
+                  : 'opacity-0 scale-95 pointer-events-none z-0'
+              }`}
+            />
+
+            {/* 4. Modo Escuro — Classe 3: Arqueiro (skull_archer_hero.png) */}
+            <img
+              src={HERO_PROFILE.archerArtworkSrc}
+              alt={HERO_PROFILE.archerArtworkAlt}
+              className={`[grid-area:1/1] w-auto max-w-full max-h-[40vh] sm:max-h-[48vh] lg:max-h-[60vh] object-contain scale-[1.06] sm:scale-[1.1] transition-all duration-300 ease-card-lift group-hover:scale-[1.13] drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] ${
+                isArcher
                   ? 'animate-hero-morph z-10'
                   : 'opacity-0 scale-95 pointer-events-none z-0'
               }`}
@@ -198,36 +221,42 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
                   ? 'border-outline text-on-surface-variant group-hover:border-on-surface group-hover:text-on-surface'
                   : isWarrior
                     ? 'border-copper text-copper group-hover:border-primary group-hover:text-primary'
-                    : 'border-outline text-on-surface-variant group-hover:border-primary group-hover:text-primary'
+                    : isArcher
+                      ? 'border-emerald-400 text-emerald-400 group-hover:border-primary group-hover:text-primary'
+                      : 'border-outline text-on-surface-variant group-hover:border-primary group-hover:text-primary'
               }`}
             >
               {isLight ? (
                 <Coffee className="w-3.5 h-3.5 text-on-surface" aria-hidden="true" />
               ) : isWarrior ? (
                 <Swords className="w-3.5 h-3.5 text-copper group-hover:text-primary" aria-hidden="true" />
+              ) : isArcher ? (
+                <Crosshair className="w-3.5 h-3.5 text-emerald-400 group-hover:text-primary" aria-hidden="true" />
               ) : (
                 <Sparkles className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
               )}
               <span>
                 {isLight
-                  ? 'MODE: DAYLIGHT NERD // CLEAN CODE'
+                  ? 'MODO DIURNO // CÓDIGO LIMPO'
                   : isWarrior
-                    ? 'CLASS: CODE WARRIOR // CLICK TO MORPH'
-                    : 'CLASS: CODE MAGICIAN // CLICK TO MORPH'}
+                    ? 'CLASSE: GUERREIRO // CLIQUE PARA MUDAR'
+                    : isArcher
+                      ? 'CLASSE: ARQUEIRO // CLIQUE PARA MUDAR'
+                      : 'CLASSE: MAGO // CLIQUE PARA MUDAR'}
               </span>
             </span>
           </button>
         </Reveal>
       </div>
 
-      {/* Indicador Scroll to Explore */}
+      {/* Indicador Role para Explorar */}
       <Reveal variant="fade-up" delayMs={introOffsetMs + 560} className="mt-6 lg:mt-8 flex justify-center">
         <a
           href="#stack"
           className="group inline-flex flex-col items-center gap-1 px-gutter-lg py-gutter-sm rounded-lg bg-surface-container-low border border-outline hover:border-accent-ink transition-all duration-150 ease-state-change hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
         >
           <span className="font-label text-label-md uppercase text-on-surface flex items-center gap-1.5">
-            <span>SCROLL TO EXPLORE</span>
+            <span>ROLE PARA EXPLORAR</span>
             <ArrowDown className="w-3.5 h-3.5 text-accent-ink animate-bounce" aria-hidden="true" />
           </span>
           <span className="font-label text-label-sm uppercase text-on-surface-variant tracking-widest">

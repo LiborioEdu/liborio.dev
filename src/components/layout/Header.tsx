@@ -109,7 +109,7 @@ export function Header({
                   className="w-4 h-4 text-primary shrink-0 transition-transform duration-300 group-hover:rotate-45"
                   aria-hidden="true"
                 />
-                <span className="hidden lg:inline">LIGHT</span>
+                <span className="hidden lg:inline">CLARO</span>
               </>
             ) : (
               <>
@@ -117,7 +117,7 @@ export function Header({
                   className="w-4 h-4 text-on-surface shrink-0 transition-transform duration-300 group-hover:-rotate-12"
                   aria-hidden="true"
                 />
-                <span className="hidden lg:inline">DARK</span>
+                <span className="hidden lg:inline">ESCURO</span>
               </>
             )}
           </button>
@@ -127,7 +127,7 @@ export function Header({
             onClick={() => setIsMobileMenuOpen(false)}
             className="btn-shine inline-flex items-center justify-center px-gutter-md py-1.5 sm:py-gutter-sm rounded-full bg-primary text-on-primary border border-on-surface dark:bg-surface-container dark:text-on-surface dark:border-primary font-label text-label-sm sm:text-label-md uppercase tracking-wider transition-all duration-120 ease-state-change hover:opacity-90 dark:hover:bg-primary dark:hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
           >
-            GET IN TOUCH
+            FALE COMIGO
           </a>
 
           <button

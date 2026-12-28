@@ -54,6 +54,12 @@ export interface ProjectMetric {
   readonly value: string
 }
 
+export interface ProjectGallerySlide {
+  readonly src: string
+  readonly alt: string
+  readonly caption: string
+}
+
 export interface Project {
   readonly id: string
   readonly title: string
@@ -65,6 +71,8 @@ export interface Project {
   readonly cardSuit: PlayingCardSuit
   readonly typeLine: string
   readonly description: string
+  readonly experienceStory: readonly string[]
+  readonly gallery: readonly ProjectGallerySlide[]
   readonly highlights: readonly string[]
   readonly categories: readonly Exclude<ProjectCategory, 'all'>[]
   readonly techStack: readonly string[]
