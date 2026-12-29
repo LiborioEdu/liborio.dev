@@ -186,14 +186,26 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
                 {suit.symbol}
               </span>
 
+              {!isStickerArtwork && project.artworkFit === 'contain' && (
+                <img
+                  src={resolvedArtwork}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45"
+                />
+              )}
+
               <img
                 src={resolvedArtwork}
                 alt={`Ilustração do projeto ${project.title}`}
                 loading="lazy"
-                className={`w-full h-full transition-transform duration-300 ease-card-lift group-hover:scale-105 ${
+                className={`relative z-10 w-full h-full transition-transform duration-300 ease-card-lift group-hover:scale-105 ${
                   isStickerArtwork
                     ? 'object-contain p-5 drop-shadow-[0_4px_10px_rgba(18,19,22,0.16)]'
-                    : 'object-cover object-center'
+                    : project.artworkFit === 'contain'
+                      ? 'object-contain'
+                      : 'object-cover object-center'
                 }`}
               />
             </div>
@@ -318,12 +330,25 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
         <div
           className={`relative z-10 h-44 xl:h-52 2xl:h-60 w-full rounded-sm bg-surface-container-low border-2 ${style.artworkBorder} overflow-hidden flex items-center justify-center`}
         >
+          {!isStickerArtwork && project.artworkFit === 'contain' && (
+            <img
+              src={resolvedArtwork}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45"
+            />
+          )}
           <img
             src={resolvedArtwork}
             alt={`Ilustração do projeto ${project.title}`}
             loading="lazy"
-            className={`w-full h-full transition-transform duration-300 ease-card-lift group-hover:scale-105 ${
-              isStickerArtwork ? 'object-contain p-5 drop-shadow-lg' : 'object-cover object-center'
+            className={`relative z-10 w-full h-full transition-transform duration-300 ease-card-lift group-hover:scale-105 ${
+              isStickerArtwork
+                ? 'object-contain p-5 drop-shadow-lg'
+                : project.artworkFit === 'contain'
+                  ? 'object-contain'
+                  : 'object-cover object-center'
             }`}
           />
         </div>

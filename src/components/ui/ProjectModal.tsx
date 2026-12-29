@@ -158,19 +158,30 @@ function ProjectModalContent({ project, theme, onClose }: ProjectModalContentPro
               {slides.map((slide, index) => {
                 const isSticker =
                   slide.src.includes('/stickers') || slide.src.includes('contact-')
+                const isContainedArt = !isSticker && slide.fit === 'contain'
                 return (
                   <div
                     key={`${slide.src}-${index}`}
                     aria-hidden={index !== safeSlideIndex}
-                    className="w-full h-full shrink-0 flex items-center justify-center bg-surface dark:bg-[#0B0C0F] bg-tech-grid relative"
+                    className="w-full h-full shrink-0 flex items-center justify-center bg-surface dark:bg-[#0B0C0F] bg-tech-grid relative overflow-hidden"
                   >
+                    {isContainedArt && (
+                      <img
+                        src={slide.src}
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45"
+                      />
+                    )}
                     <img
                       src={slide.src}
                       alt={slide.alt}
-                      className={`w-full h-full ${
+                      className={`relative z-10 w-full h-full ${
                         isSticker
                           ? 'object-contain p-6 sm:p-10 drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]'
-                          : 'object-cover object-center'
+                          : isContainedArt
+                            ? 'object-contain'
+                            : 'object-cover object-center'
                       }`}
                     />
                   </div>

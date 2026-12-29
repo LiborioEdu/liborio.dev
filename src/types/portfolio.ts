@@ -58,6 +58,7 @@ export interface ProjectGallerySlide {
   readonly src: string
   readonly alt: string
   readonly caption: string
+  readonly fit?: 'cover' | 'contain'
 }
 
 export interface Project {
@@ -79,6 +80,7 @@ export interface Project {
   readonly metrics: readonly ProjectMetric[]
   readonly artwork: string
   readonly lightArtwork?: string
+  readonly artworkFit?: 'cover' | 'contain'
   readonly liveUrl: string
   readonly repoUrl: string
 }
