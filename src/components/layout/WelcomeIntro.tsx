@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Sparkles } from 'lucide-react'
+import { ElectricGridBackground } from '../ui/ElectricGridBackground'
 
 interface WelcomeIntroProps {
   readonly onFinish: () => void
@@ -50,6 +51,9 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
           : 'translate-y-0 opacity-100'
       }`}
     >
+      {/* Raios elétricos percorrendo as linhas do grid na intro */}
+      <ElectricGridBackground theme="dark" />
+
       {/* Brilho central discreto sob a frase */}
       <div
         aria-hidden="true"

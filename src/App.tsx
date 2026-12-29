@@ -5,6 +5,7 @@ import { useTheme } from './hooks/useTheme'
 import { Header } from './components/layout/Header'
 import { SectionScrollRail } from './components/layout/SectionScrollRail'
 import { WelcomeIntro } from './components/layout/WelcomeIntro'
+import { ElectricGridBackground } from './components/ui/ElectricGridBackground'
 import { ContactSection } from './sections/ContactSection'
 import { HeroSection } from './sections/HeroSection'
 import { ProjectsSection } from './sections/ProjectsSection'
@@ -29,6 +30,8 @@ export function App() {
 
   return (
     <div className="h-dvh w-full bg-surface bg-tech-grid relative overflow-hidden transition-colors duration-200">
+      <ElectricGridBackground theme={theme} />
+
       {showIntro && <WelcomeIntro onFinish={handleIntroFinish} />}
 
       <Header
