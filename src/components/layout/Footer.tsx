@@ -22,19 +22,22 @@ export function Footer() {
         </a>
 
         <div className="flex flex-wrap items-center justify-center gap-gutter-sm sm:gap-gutter-md font-label text-label-md uppercase text-on-surface-variant">
-          {CONTACT_PROFILE.footerSocials.map((social, index) => (
-            <Fragment key={social.label}>
-              {index > 0 && <span aria-hidden="true">•</span>}
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent-ink transition-colors duration-120 ease-state-change"
-              >
-                {social.label}
-              </a>
-            </Fragment>
-          ))}
+          {CONTACT_PROFILE.footerSocials.map((social, index) => {
+            const isMailto = social.href.startsWith('mailto:')
+            return (
+              <Fragment key={social.label}>
+                {index > 0 && <span aria-hidden="true">•</span>}
+                <a
+                  href={social.href}
+                  target={isMailto ? undefined : '_blank'}
+                  rel={isMailto ? undefined : 'noopener noreferrer'}
+                  className="hover:text-accent-ink transition-colors duration-120 ease-state-change"
+                >
+                  {social.label}
+                </a>
+              </Fragment>
+            )
+          })}
         </div>
       </div>
     </footer>

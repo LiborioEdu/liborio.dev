@@ -2,14 +2,11 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import {
   ArrowUpRight,
-  Briefcase,
   Check,
   CheckCircle2,
   Copy,
   Mail,
-  MessageSquare,
   Send,
-  Terminal,
 } from 'lucide-react'
 import { CONTACT_PROFILE, HERO_PROFILE } from '../data/profile'
 import type { SocialIconName, ThemeMode } from '../types/portfolio'
@@ -28,15 +25,27 @@ interface ContactSectionProps {
 function renderChannelIcon(icon: SocialIconName) {
   switch (icon) {
     case 'github':
-      return <Terminal className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-4 h-4 fill-current shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+        </svg>
+      )
     case 'linkedin':
-      return <Briefcase className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
-    case 'message':
-      return <MessageSquare className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
-    case 'send':
-      return <Send className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-4 h-4 fill-current shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+        </svg>
+      )
     default:
-      return <Mail className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
+      return <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
   }
 }
 
@@ -281,7 +290,7 @@ export function ContactSection({ theme }: ContactSectionProps) {
               </form>
             )}
 
-            {/* Chips de Canais Diretos + Copiar E-mail */}
+            {/* Canal Direto — Copiar E-mail */}
             <div className="flex flex-wrap items-center gap-gutter-sm">
               <button
                 type="button"
@@ -295,28 +304,15 @@ export function ContactSection({ theme }: ContactSectionProps) {
                 {copiedEmail ? (
                   <Check className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
                 ) : (
-                  <Mail className="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true" />
+                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                 )}
                 <span>
-                  {copiedEmail ? 'E-MAIL COPIADO!' : `E-MAIL: ${CONTACT_PROFILE.email}`}
+                  {copiedEmail ? 'E-MAIL COPIADO!' : CONTACT_PROFILE.email}
                 </span>
                 {!copiedEmail && (
                   <Copy className="w-3.5 h-3.5 text-on-surface-variant ml-0.5" aria-hidden="true" />
                 )}
               </button>
-
-              {CONTACT_PROFILE.directChannels.map((channel) => (
-                <a
-                  key={channel.id}
-                  href={channel.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container dark:bg-surface-container-high border border-outline text-on-surface font-label text-label-sm sm:text-label-md uppercase hover:border-accent-ink hover:text-accent-ink hover:-translate-y-0.5 transition-all duration-150 ease-state-change"
-                >
-                  {renderChannelIcon(channel.icon)}
-                  <span>{channel.label}</span>
-                </a>
-              ))}
             </div>
 
             {/* Rodapé de Disponibilidade */}

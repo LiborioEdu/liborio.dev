@@ -24,13 +24,6 @@ interface BoltSegment {
   readonly ny: number
 }
 
-interface BoltFork {
-  readonly stepIndex: number
-  readonly forwardReach: number
-  readonly lateralReach: number
-  readonly midKink: number
-}
-
 interface ElectricBolt {
   readonly segments: readonly BoltSegment[]
   readonly totalLength: number
@@ -38,31 +31,10 @@ interface ElectricBolt {
   readonly tailLength: number
   headDist: number
   jitterOffsets: number[]
-  secondaryOffsets: number[]
-  forks: BoltFork[]
   nextJitterAt: number
 }
 
-const CRACKLE_SUBDIVISIONS = 15
-
-function createRandomForks(offsets: readonly number[]): BoltFork[] {
-  const forks: BoltFork[] = []
-  const forkCount = 2
-  for (let f = 0; f < forkCount; f++) {
-    const minIdx = f === 0 ? 3 : 8
-    const maxIdx = f === 0 ? 8 : CRACKLE_SUBDIVISIONS - 2
-    const stepIndex = minIdx + Math.floor(Math.random() * Math.max(1, maxIdx - minIdx))
-    const baseOffset = offsets[stepIndex] ?? 1
-    const sign = baseOffset >= 0 ? 1 : -1
-    forks.push({
-      stepIndex,
-      forwardReach: 12 + Math.random() * 18,
-      lateralReach: sign * (9 + Math.random() * 12),
-      midKink: (Math.random() - 0.5) * 8,
-    })
-  }
-  return forks
-}
+const CRACKLE_SUBDIVISIONS = 9
 
 function buildGridBolt(width: number, height: number, cellSize: number): ElectricBolt | null {
   const maxCols = Math.floor(width / cellSize)
@@ -147,23 +119,16 @@ function buildGridBolt(width: number, height: number, cellSize: number): Electri
 
   if (segments.length === 0) return null
 
-  const initialJitter = Array.from(
-    { length: CRACKLE_SUBDIVISIONS },
-    () => (Math.random() - 0.5) * 18,
-  )
-
   return {
     segments,
     totalLength: accumulated,
-    speed: 1350 + Math.random() * 950,
-    tailLength: 210 + Math.random() * 170,
+    speed: 380 + Math.random() * 240,
+    tailLength: 170 + Math.random() * 140,
     headDist: 0,
-    jitterOffsets: initialJitter,
-    secondaryOffsets: Array.from(
+    jitterOffsets: Array.from(
       { length: CRACKLE_SUBDIVISIONS },
-      () => (Math.random() - 0.5) * 12,
+      () => (Math.random() - 0.5) * 5,
     ),
-    forks: createRandomForks(initialJitter),
     nextJitterAt: 0,
   }
 }
@@ -268,20 +233,12 @@ export function ElectricGridBackground({
       }
 
       const isLight = themeRef.current === 'light'
-      const outerPlasmaStroke = isLight
-        ? 'rgba(132, 204, 22, 0.20)'
-        : 'rgba(212, 255, 30, 0.16)'
-      const glowStroke = isLight ? 'rgba(132, 204, 22, 0.36)' : 'rgba(212, 255, 30, 0.32)'
-      const midStroke = isLight ? 'rgba(101, 163, 13, 0.72)' : 'rgba(212, 255, 30, 0.78)'
-      const secondaryArcStroke = isLight
-        ? 'rgba(101, 163, 13, 0.62)'
-        : 'rgba(212, 255, 30, 0.62)'
-      const arcCoreStroke = isLight
-        ? 'rgba(18, 19, 22, 0.88)'
-        : 'rgba(248, 255, 215, 0.98)'
-      const tipGlowInner = isLight ? 'rgba(132, 204, 22, 0.52)' : 'rgba(212, 255, 30, 0.62)'
-      const tipGlowOuter = isLight ? 'rgba(132, 204, 22, 0)' : 'rgba(212, 255, 30, 0)'
-      const tipCoreFill = isLight ? '#121316' : '#F8FFD7'
+      const glowStroke = isLight ? 'rgba(22, 178, 84, 0.20)' : 'rgba(22, 178, 84, 0.24)'
+      const midStroke = isLight ? 'rgba(22, 178, 84, 0.72)' : 'rgba(22, 178, 84, 0.85)'
+      const arcCoreStroke = isLight ? 'rgba(22, 178, 84, 0.92)' : '#16B254'
+      const tipGlowInner = isLight ? 'rgba(22, 178, 84, 0.42)' : 'rgba(22, 178, 84, 0.55)'
+      const tipGlowOuter = 'rgba(22, 178, 84, 0)'
+      const tipCoreFill = '#16B254'
 
       ctx.lineCap = 'round'
       ctx.lineJoin = 'round'
@@ -336,52 +293,37 @@ export function ElectricGridBackground({
             trailPath.lineTo(trailPoints[p]!.x, trailPoints[p]!.y)
           }
 
-          // 1. Campo de plasma largo energizando o entorno da linha do grid
-          ctx.strokeStyle = outerPlasmaStroke
-          ctx.lineWidth = 12
-          ctx.stroke(trailPath)
-
+          // 1. Halo mínimo e discreto acompanhando a linha do grid
           ctx.strokeStyle = glowStroke
-          ctx.lineWidth = 5
+          ctx.lineWidth = 2.6
           ctx.stroke(trailPath)
 
-          // 2. Fio condutor fino alinhado exatamente à linha do grid
+          // 2. Fio condutor fino e suave da cauda até a cabeça
           const grad = ctx.createLinearGradient(startPt.x, startPt.y, headPt.x, headPt.y)
           grad.addColorStop(0, tipGlowOuter)
-          grad.addColorStop(0.5, glowStroke)
+          grad.addColorStop(0.6, glowStroke)
           grad.addColorStop(1, midStroke)
 
           ctx.strokeStyle = grad
-          ctx.lineWidth = 1.6
+          ctx.lineWidth = 0.9
           ctx.stroke(trailPath)
         }
 
-        // 3. Descarga elétrica encorpada (arco principal multicamada + sub-arco entrelaçado + fagulhas laterais)
-        if (bolt.headDist <= bolt.totalLength + 28 && headPt) {
+        // 3. Filamento elétrico fino e discreto na ponta ativa
+        if (bolt.headDist <= bolt.totalLength + 20 && headPt) {
           if (now >= bolt.nextJitterAt) {
             for (let j = 0; j < bolt.jitterOffsets.length; j++) {
-              // Envelope assimétrico: cresce rápido perto da ponta ativa e zera nas pontas para ancorar na linha
               const progress = (j + 1) / (bolt.jitterOffsets.length + 1)
-              const envelope = Math.sin(Math.pow(progress, 0.78) * Math.PI)
-              const primary = (Math.random() - 0.5) * 19 * envelope
-              bolt.jitterOffsets[j] = primary
-              bolt.secondaryOffsets[j] =
-                -primary * 0.45 + (Math.random() - 0.5) * 11 * envelope
+              const envelope = Math.sin(progress * Math.PI)
+              bolt.jitterOffsets[j] = (Math.random() - 0.5) * 6 * envelope
             }
-            bolt.forks = createRandomForks(bolt.jitterOffsets)
-            bolt.nextJitterAt = now + 20
+            bolt.nextJitterAt = now + 38
           }
 
-          const arcSpan = Math.min(170, clampedEnd - clampedStart)
-          if (arcSpan > 16) {
+          const arcSpan = Math.min(82, clampedEnd - clampedStart)
+          if (arcSpan > 12) {
             const arcStartDist = clampedEnd - arcSpan
             const primaryArcPath = new Path2D()
-            const secondaryArcPath = new Path2D()
-            const forkAnchors: Array<{
-              readonly x: number
-              readonly y: number
-              readonly sample: SampledBoltPoint
-            }> = []
 
             for (let step = 0; step <= CRACKLE_SUBDIVISIONS + 1; step++) {
               const ratio = step / (CRACKLE_SUBDIVISIONS + 1)
@@ -389,121 +331,57 @@ export function ElectricGridBackground({
               if (!sample) continue
 
               const isEndpoint = step === 0 || step === CRACKLE_SUBDIVISIONS + 1
-              const primaryJitter = isEndpoint ? 0 : (bolt.jitterOffsets[step - 1] ?? 0)
-              const secondaryJitter = isEndpoint ? 0 : (bolt.secondaryOffsets[step - 1] ?? 0)
-
-              const px = sample.x + sample.nx * primaryJitter
-              const py = sample.y + sample.ny * primaryJitter
-              const sx = sample.x + sample.nx * secondaryJitter
-              const sy = sample.y + sample.ny * secondaryJitter
+              const jitter = isEndpoint ? 0 : (bolt.jitterOffsets[step - 1] ?? 0)
+              const px = sample.x + sample.nx * jitter
+              const py = sample.y + sample.ny * jitter
 
               if (step === 0) {
                 primaryArcPath.moveTo(px, py)
-                secondaryArcPath.moveTo(sx, sy)
               } else {
                 primaryArcPath.lineTo(px, py)
-                secondaryArcPath.lineTo(sx, sy)
-              }
-
-              if (!isEndpoint) {
-                forkAnchors[step - 1] = { x: px, y: py, sample }
               }
             }
 
-            // 3a. Aura externa larga de plasma envolvendo o zigue-zague elétrico
-            ctx.strokeStyle = outerPlasmaStroke
-            ctx.lineWidth = 15
-            ctx.stroke(primaryArcPath)
-
+            // Brilho sutil + núcleo elétrico bem fino
             ctx.strokeStyle = glowStroke
-            ctx.lineWidth = 8.5
-            ctx.stroke(primaryArcPath)
-
-            // 3b. Filamento secundário entrelaçado (dá volume real de corrente elétrica)
-            ctx.strokeStyle = glowStroke
-            ctx.lineWidth = 4
-            ctx.stroke(secondaryArcPath)
-
-            ctx.strokeStyle = secondaryArcStroke
-            ctx.lineWidth = 1.4
-            ctx.stroke(secondaryArcPath)
-
-            // 3c. Corpo elétrico espesso + núcleo de alta tensão
-            ctx.strokeStyle = midStroke
-            ctx.lineWidth = 4.8
+            ctx.lineWidth = 2.2
             ctx.stroke(primaryArcPath)
 
             ctx.strokeStyle = arcCoreStroke
-            ctx.lineWidth = 2.35
+            ctx.lineWidth = 0.75
             ctx.stroke(primaryArcPath)
-
-            // 3d. Ramificações elétricas curtas (fagulhas laterais saindo dos picos do arco)
-            const forksPath = new Path2D()
-            let hasForks = false
-            for (const fork of bolt.forks) {
-              const anchor = forkAnchors[fork.stepIndex]
-              if (!anchor) continue
-              const { x: ax, y: ay, sample } = anchor
-              const midX =
-                ax +
-                sample.tx * (fork.forwardReach * 0.5) +
-                sample.nx * (fork.lateralReach * 0.55 + fork.midKink)
-              const midY =
-                ay +
-                sample.ty * (fork.forwardReach * 0.5) +
-                sample.ny * (fork.lateralReach * 0.55 + fork.midKink)
-              const tipX =
-                ax + sample.tx * fork.forwardReach + sample.nx * fork.lateralReach
-              const tipY =
-                ay + sample.ty * fork.forwardReach + sample.ny * fork.lateralReach
-
-              forksPath.moveTo(ax, ay)
-              forksPath.lineTo(midX, midY)
-              forksPath.lineTo(tipX, tipY)
-              hasForks = true
-            }
-
-            if (hasForks) {
-              ctx.strokeStyle = glowStroke
-              ctx.lineWidth = 4.2
-              ctx.stroke(forksPath)
-
-              ctx.strokeStyle = arcCoreStroke
-              ctx.lineWidth = 1.45
-              ctx.stroke(forksPath)
-            }
           }
 
-          // 4. Clarão radial de plasma na cabeça do raio + pulso ao cruzar interseção do grid
+          // 4. Fagulha mínima na cabeça do raio + micro-pulso nas interseções do grid
           const headGlow = ctx.createRadialGradient(
             headPt.x,
             headPt.y,
-            1,
+            0.5,
             headPt.x,
             headPt.y,
-            16,
+            5,
           )
           headGlow.addColorStop(0, tipGlowInner)
           headGlow.addColorStop(1, tipGlowOuter)
           ctx.fillStyle = headGlow
           ctx.beginPath()
-          ctx.arc(headPt.x, headPt.y, 16, 0, Math.PI * 2)
+          ctx.arc(headPt.x, headPt.y, 5, 0, Math.PI * 2)
           ctx.fill()
 
           ctx.fillStyle = tipCoreFill
           ctx.beginPath()
-          ctx.arc(headPt.x, headPt.y, 3.1, 0, Math.PI * 2)
+          ctx.arc(headPt.x, headPt.y, 1.3, 0, Math.PI * 2)
           ctx.fill()
 
-          const nearCol = Math.abs((headPt.x - 0.5) % cellSize) < 5
-          const nearRow = Math.abs((headPt.y - 0.5) % cellSize) < 5
+          const nearCol = Math.abs((headPt.x - 0.5) % cellSize) < 4
+          const nearRow = Math.abs((headPt.y - 0.5) % cellSize) < 4
           if (nearCol && nearRow) {
             const ix = Math.round((headPt.x - 0.5) / cellSize) * cellSize + 0.5
             const iy = Math.round((headPt.y - 0.5) / cellSize) * cellSize + 0.5
             ctx.strokeStyle = midStroke
-            ctx.lineWidth = 1.8
+            ctx.lineWidth = 0.75
             ctx.beginPath()
-            ctx.arc(ix, iy, 8.5, 0, Math.PI * 2)
+            ctx.arc(ix, iy, 4, 0, Math.PI * 2)
             ctx.stroke()
           }
         }

@@ -4,9 +4,9 @@
 
 @theme {
   /* Paleta Dev Studio — Dark Mode (Padrão) */
-  --color-primary: #D4FF1E;
+  --color-primary: #16B254;
   --color-on-primary: #121316;
-  --color-accent-ink: #D4FF1E;
+  --color-accent-ink: #16B254;
   --color-secondary: #C8A96A;
   --color-on-secondary: #121316;
   --color-tertiary: #4A436E;
@@ -114,7 +114,7 @@
 
 /* Tokens Oficiais do Modo Claro extraídos do Stitch (Dev Studio — Portfolio Light) */
 html:not(.dark) {
-  --color-primary: #D4FF1E;
+  --color-primary: #16B254;
   --color-on-primary: #121316;
   --color-accent-ink: #121316;
   --color-secondary: #A6823E;

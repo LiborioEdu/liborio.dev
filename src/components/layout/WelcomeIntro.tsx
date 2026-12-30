@@ -57,7 +57,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
       {/* Brilho central discreto sob a frase */}
       <div
         aria-hidden="true"
-        className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#D4FF1E]/6 blur-3xl pointer-events-none"
+        className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#16B254]/6 blur-3xl pointer-events-none"
       />
 
       <div className="relative z-10 flex flex-col items-center text-center gap-4">
@@ -67,7 +67,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
             style={{ animationDelay: '80ms' }}
             className="animate-intro-word inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#14161A] border border-[#32363E] font-label text-label-sm uppercase tracking-widest text-[#A0A4AD]"
           >
-            <Sparkles className="w-3 h-3 text-[#D4FF1E]" aria-hidden="true" />
+            <Sparkles className="w-3 h-3 text-[#16B254]" aria-hidden="true" />
             <span>SISTEMA PRONTO // INICIANDO</span>
           </span>
         </div>
@@ -80,7 +80,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
           >
             BEM-VINDO AO{' '}
             <span className="text-[#F2F0F4]">LIBORIO</span>
-            <span className="text-[#D4FF1E]">//</span>
+            <span className="text-[#16B254]">//</span>
             <span className="text-[#F2F0F4]">DEV</span>
           </p>
         </div>
@@ -94,7 +94,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
             CONSTRUINDO PRODUTOS DIGITAIS DE VERDADE
             <span
               aria-hidden="true"
-              className="inline-block w-1.5 h-3 bg-[#D4FF1E] ml-1.5 align-middle animate-cursor-blink"
+              className="inline-block w-1.5 h-3 bg-[#16B254] ml-1.5 align-middle animate-cursor-blink"
             />
           </span>
         </div>
@@ -103,7 +103,7 @@ export function WelcomeIntro({ onFinish }: WelcomeIntroProps) {
           aria-hidden="true"
           className="mt-1 w-36 sm:w-44 h-[2px] rounded-full bg-[#22252A] overflow-hidden"
         >
-          <div className="h-full w-full origin-left bg-[#D4FF1E] shadow-[0_0_10px_#D4FF1E] animate-intro-progress" />
+          <div className="h-full w-full origin-left bg-[#16B254] shadow-[0_0_10px_#16B254] animate-intro-progress" />
         </div>
       </div>
     </div>

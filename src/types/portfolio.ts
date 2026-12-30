@@ -81,6 +81,7 @@ export interface Project {
   readonly artwork: string
   readonly lightArtwork?: string
   readonly artworkFit?: 'cover' | 'contain'
+  readonly isFaceDown?: boolean
   readonly liveUrl: string
   readonly repoUrl: string
 }

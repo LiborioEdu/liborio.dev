@@ -221,7 +221,7 @@ function ProjectModalContent({ project, theme, onClose }: ProjectModalContentPro
             {/* Legenda + Contador + Bolinhas de Paginação */}
             <div className="absolute inset-x-4 bottom-3 z-10 flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15">
-                <span className="font-label text-label-sm text-[#D4FF1E] font-semibold tabular-nums">
+                <span className="font-label text-label-sm text-[#16B254] font-semibold tabular-nums">
                   0{safeSlideIndex + 1}/0{totalSlides}
                 </span>
                 <span className="font-label text-label-sm uppercase text-[#F2F0F4] tracking-wide">
@@ -242,7 +242,7 @@ function ProjectModalContent({ project, theme, onClose }: ProjectModalContentPro
                         aria-current={isCurrent ? 'true' : undefined}
                         className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                           isCurrent
-                            ? 'w-6 bg-[#D4FF1E]'
+                            ? 'w-6 bg-[#16B254]'
                             : 'w-2 bg-white/40 hover:bg-white/75'
                         }`}
                       />

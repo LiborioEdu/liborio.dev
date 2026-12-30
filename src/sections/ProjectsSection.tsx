@@ -22,6 +22,8 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
       ? PROJECTS
       : PROJECTS.filter((project) => project.categories.includes(selectedFilter))
 
+  const revealedBuildsCount = filteredProjects.filter((project) => !project.isFaceDown).length
+
   const handleSelectFilter = (category: ProjectCategory) => {
     setSelectedFilter(category)
     document.getElementById('projects')?.scrollTo({ top: 0, behavior: 'smooth' })
@@ -44,7 +46,7 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
             />
             <Reveal variant="fade-up" delayMs={210}>
               <span className="font-label text-label-sm sm:text-label-md uppercase text-on-surface-variant">
-                • {filteredProjects.length} BUILDS // SELECTED WORK •
+                • {revealedBuildsCount} BUILDS // SELECTED WORK •
               </span>
             </Reveal>
           </div>
@@ -82,7 +84,11 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
             <ProjectTradingCard
               project={project}
               theme={theme}
-              onSelect={(picked) => setSelectedProject(picked)}
+              onSelect={(picked) => {
+                if (!picked.isFaceDown) {
+                  setSelectedProject(picked)
+                }
+              }}
             />
           </Reveal>
         ))}

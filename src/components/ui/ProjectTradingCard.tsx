@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowUpRight, Lock, Star } from 'lucide-react'
 import { PLAYING_CARD_SUITS } from '../../data/projects'
 import type {
   CardRarityAccent,
@@ -117,6 +117,75 @@ export function ProjectTradingCard({ project, theme, onSelect }: ProjectTradingC
     if (glare) {
       glare.style.opacity = '0'
     }
+  }
+
+  if (project.isFaceDown) {
+    if (isLight) {
+      return (
+        <div className="flex flex-col items-center gap-gutter-md h-full">
+          <article
+            ref={cardRef}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            aria-label="Carta de baralho virada para baixo — próximo projeto em breve"
+            className="group relative overflow-hidden w-full flex-1 min-h-[27rem] sm:min-h-[29rem] rounded-2xl bg-[#F8F6F0] border border-neutral-300 hover:border-neutral-900 shadow-[0_6px_20px_rgba(18,19,22,0.07)] hover:shadow-[0_18px_34px_rgba(18,19,22,0.15)] will-change-transform select-none"
+          >
+            {/* Reflexo Especular de Carta de Baralho */}
+            <div
+              ref={glareRef}
+              aria-hidden="true"
+              style={{ opacity: 0 }}
+              className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-300 mix-blend-soft-light"
+            />
+
+            <img
+              src={resolvedArtwork}
+              alt="Verso clássico de carta de baralho posicionada virada para baixo aguardando novo projeto"
+              loading="lazy"
+              className="absolute inset-0 z-10 w-full h-full object-fill transition-transform duration-500 ease-card-lift group-hover:scale-[1.015]"
+            />
+          </article>
+
+          <span className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-white/85 border border-outline/80 text-on-surface-variant font-label text-label-md uppercase tracking-wide select-none">
+            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>CARTA VIRADA // EM BREVE</span>
+          </span>
+        </div>
+      )
+    }
+
+    // Modo Escuro: Carta de Yu-Gi-Oh! Virada para Baixo (Arte Gerada com Nano Banana)
+    return (
+      <div className="flex flex-col items-center gap-gutter-md h-full">
+        <article
+          ref={cardRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          aria-label="Carta virada para baixo — próximo projeto em breve"
+          className="group relative overflow-hidden w-full flex-1 min-h-[27rem] sm:min-h-[29rem] rounded-md bg-[#1A130D] border-2 border-[#8B673C] hover:border-secondary ring-1 ring-inset ring-white/10 shadow-[0_14px_32px_rgba(0,0,0,0.55)] will-change-transform select-none"
+        >
+          {/* Camada Holográfica Foil seguindo o cursor sobre o sleeve da carta */}
+          <div
+            ref={glareRef}
+            aria-hidden="true"
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-0 z-20 rounded-md transition-opacity duration-300"
+          />
+
+          <img
+            src={project.artwork}
+            alt="Carta estilo Yu-Gi-Oh! posicionada virada para baixo aguardando novo projeto"
+            loading="lazy"
+            className="absolute inset-0 z-10 w-full h-full object-fill transition-transform duration-500 ease-card-lift group-hover:scale-[1.015]"
+          />
+        </article>
+
+        <span className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-surface-container/75 border border-outline/80 text-on-surface-variant font-label text-label-md uppercase tracking-wide select-none">
+          <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>CARTA VIRADA // EM BREVE</span>
+        </span>
+      </div>
+    )
   }
 
   if (isLight) {

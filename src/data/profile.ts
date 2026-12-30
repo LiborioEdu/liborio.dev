@@ -7,16 +7,16 @@ export const HERO_PROFILE = {
   bio: 'Engenheiro de software full-stack criando aplicações web de alta performance, interfaces interativas e sistemas robustos. Código limpo, direto e com personalidade.',
   primaryCtaLabel: 'EXPLORAR PROJETOS',
   secondaryCtaLabel: 'VER GITHUB',
-  githubUrl: 'https://github.com',
+  githubUrl: 'https://github.com/LiborioEdu',
   artworkSrc: '/images/skull_mage_hero.png',
   artworkAlt:
-    'Ilustração estilo sticker die-cut de um mago caveira programando entre monitores retrô com as frases Code Magician, Git Push e Terminal Chaos',
+    'Ilustração estilo sticker die-cut de um mago caveira de chapéu e manto verde programando em um monitor CRT entre velas e símbolos arcanos',
   alternateArtworkSrc: '/images/skull_warrior_hero.png',
   alternateArtworkAlt:
-    'Ilustração estilo sticker die-cut de um guerreiro caveira de armadura programando entre monitores retrô com as frases Code Warrior, Git Push e Terminal Chaos',
+    'Ilustração estilo sticker die-cut de um guerreiro caveira de elmo com chifres, armadura e alabarda programando em um monitor CRT entre velas e fumaça verde',
   archerArtworkSrc: '/images/skull_archer_hero.png',
   archerArtworkAlt:
-    'Ilustração estilo sticker die-cut de um arqueiro caveira encapuzado com arco e flechas programando entre monitores retrô',
+    'Ilustração estilo sticker die-cut de um arqueiro caveira encapuzado com arco e aljava de flechas programando em um monitor CRT entre velas e fumaça verde',
   lightArtworkSrc: '/images/normal_dev_hero.png',
   lightArtworkAlt:
     'Ilustração estilo sticker die-cut de um desenvolvedor sorridente de óculos, barba e gravata programando entre livros de JavaScript, Python e Algorithms com as frases Nerd Mode e Git Commit Push',
@@ -37,7 +37,7 @@ export const CONTACT_PROFILE = {
   statusLabel: 'ONLINE',
   description:
     'Tem um projeto desafiador ou quer acelerar seu time de engenharia? Estou disponível para projetos freelance, consultoria técnica e oportunidades full-time. Vamos tirar sua ideia do papel.',
-  email: 'hello@devstudio.com',
+  email: 'edupedro.eng@gmail.com',
   availabilityNotice: 'DISPONÍVEL PARA NOVOS PROJETOS // AVAILABLE FOR WORK',
   artworkSrc: '/images/contact-dark.png',
   artworkAlt:
@@ -47,36 +47,22 @@ export const CONTACT_PROFILE = {
     'Ilustração estilo sticker die-cut de uma mesa de desenvolvedor organizada com monitor CRT exibindo Hello World, xícara de café, fatia de pizza no prato e os selos Clean Code e Setup',
   socialActions: [
     {
-      id: 'github',
-      label: 'GITHUB',
-      href: 'https://github.com',
-      icon: 'github',
-    },
-    {
       id: 'linkedin',
       label: 'LINKEDIN',
-      href: 'https://linkedin.com',
+      href: 'https://www.linkedin.com/in/eduardo-lib%C3%B3rio-670929306/',
       icon: 'linkedin',
     },
-  ] satisfies readonly SocialLink[],
-  directChannels: [
     {
-      id: 'whatsapp',
-      label: 'WHATSAPP',
-      href: 'https://wa.me/',
-      icon: 'message',
-    },
-    {
-      id: 'telegram',
-      label: 'TELEGRAM',
-      href: 'https://t.me/',
-      icon: 'send',
+      id: 'github',
+      label: 'GITHUB',
+      href: 'https://github.com/LiborioEdu',
+      icon: 'github',
     },
   ] satisfies readonly SocialLink[],
+  directChannels: [] satisfies readonly SocialLink[],
   footerSocials: [
-    { label: 'GITHUB', href: 'https://github.com' },
-    { label: 'LINKEDIN', href: 'https://linkedin.com' },
-    { label: 'TWITTER', href: 'https://x.com' },
-    { label: 'BEHANCE', href: 'https://behance.net' },
+    { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/eduardo-lib%C3%B3rio-670929306/' },
+    { label: 'GITHUB', href: 'https://github.com/LiborioEdu' },
+    { label: 'E-MAIL', href: 'mailto:edupedro.eng@gmail.com' },
   ] as const,
 } as const

@@ -143,12 +143,12 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
               aria-hidden="true"
               className={`absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 pointer-events-none animate-hero-shockwave ${
                 isLight
-                  ? 'border-on-surface/50 shadow-[0_0_25px_rgba(212,255,30,0.6)]'
+                  ? 'border-on-surface/50 shadow-[0_0_25px_rgba(22,178,84,0.6)]'
                   : isWarrior
                     ? 'border-copper shadow-[0_0_35px_#B86B43]'
                     : isArcher
                       ? 'border-emerald-400 shadow-[0_0_35px_#34D399]'
-                      : 'border-primary shadow-[0_0_35px_#D4FF1E]'
+                      : 'border-primary shadow-[0_0_35px_#16B254]'
               }`}
             />
           )}
@@ -260,7 +260,7 @@ export function HeroSection({ theme, introOffsetMs = 0 }: HeroSectionProps) {
             <ArrowDown className="w-3.5 h-3.5 text-accent-ink animate-bounce" aria-hidden="true" />
           </span>
           <span className="font-label text-label-sm uppercase text-on-surface-variant tracking-widest">
-            GH / LI / TW / BE
+            LI / GH / MAIL
           </span>
         </a>
       </Reveal>

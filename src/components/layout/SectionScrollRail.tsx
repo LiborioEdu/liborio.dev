@@ -67,7 +67,7 @@ export function SectionScrollRail({
                   aria-hidden="true"
                   className={`rounded-full transition-all duration-200 ease-card-lift ${
                     isActive
-                      ? 'w-2 h-7 bg-primary ring-1 ring-on-surface dark:ring-0 dark:shadow-[0_0_12px_rgba(212,255,30,0.65)]'
+                      ? 'w-2 h-7 bg-primary ring-1 ring-on-surface dark:ring-0 dark:shadow-[0_0_12px_rgba(22,178,84,0.65)]'
                       : 'w-2 h-2 bg-outline group-hover:bg-on-surface group-hover:scale-125'
                   }`}
                 />

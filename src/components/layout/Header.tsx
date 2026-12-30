@@ -151,7 +151,7 @@ export function Header({
       <div aria-hidden="true" className="w-full h-[2px] bg-transparent overflow-hidden">
         <div
           style={{ transform: `scaleX(${progressRatio})` }}
-          className="h-full w-full origin-left bg-on-surface dark:bg-primary dark:shadow-[0_0_10px_#D4FF1E] transition-transform duration-500 ease-card-lift"
+          className="h-full w-full origin-left bg-on-surface dark:bg-primary dark:shadow-[0_0_10px_#16B254] transition-transform duration-500 ease-card-lift"
         />
       </div>
 
